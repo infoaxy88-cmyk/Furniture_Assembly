@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Dieci livelli in vista isometrica.">
 <meta name="theme-color" content="#ECEDE8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Furniture">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>[hidden]{display:none!important}html{color-scheme:light dark}body{margin:0;font-family:system-ui,sans-serif}</style>
 <title>Furniture Assembly</title>
 <style>
@@ -45,7 +52,7 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
-  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  padding-block:max(20px,calc(env(safe-area-inset-top,0px) + 10px)) max(32px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button{font-family:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .app{max-width:1080px;margin:0 auto;display:grid;gap:16px}
@@ -61,7 +68,11 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 .lv[aria-current="true"]{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 .lv:disabled{opacity:.5;cursor:not-allowed}
 .lv .lk{flex:none;color:var(--ink-2)}
-.stats{display:flex;gap:22px}
+.stats{display:flex;gap:22px;align-items:center}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn.txt{width:auto;border-radius:6px;padding:0 12px;font-weight:600;font-size:.85rem;background:var(--ink);color:var(--paper)}
+.iconbtn .o{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.iconbtn .n{fill:currentColor}
+.iconbtn .x{stroke:currentColor;opacity:0}.iconbtn.off .x{opacity:1}.iconbtn.off .o,.iconbtn.off .n{opacity:.45}
 .stat .lbl{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .stat b{display:block;font:800 1.7rem/1.1 var(--display);font-variant-numeric:tabular-nums}
 
@@ -167,6 +178,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
     <div class="brand"><h1>Förniture Åssembly</h1><span class="sub">Istruzioni di montaggio · segui i passaggi</span></div>
     <nav class="levels" id="levels" aria-label="Livelli"></nav>
     <div class="stats">
+      <button class="iconbtn" id="mute" type="button" aria-pressed="true" aria-label="Musica attiva: tocca per silenziare"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="o" d="M7 15V4l9-2v11" fill="none"/><ellipse class="n" cx="5" cy="15" rx="3" ry="2.2"/><ellipse class="n" cx="14" cy="13" rx="3" ry="2.2"/><path class="x" d="M2 18L18 2" stroke-width="2"/></svg></button>
+      <button class="iconbtn txt" id="install" type="button" hidden>Installa</button>
       <div class="stat"><span class="lbl">Tempo</span><b id="time">0:00</b></div>
       <div class="stat"><span class="lbl">Punti</span><b id="score">0</b></div>
     </div>
@@ -1275,7 +1288,133 @@ setInterval(function(){
   if(S&&S.started&&!S.done&&!S.sub){S.elapsed=(performance.now()-S.t0)/1000;$('#time').textContent=fmt(S.elapsed)}
 },250);
 
+
+/* ---------- musica: smooth jazz sintetizzato (composizione originale, nessun file audio) ---------- */
+var Music=(function(){
+  var ac=null,master,send,tm=null,start=0,s=0,running=false,wantOn=true,lastMel=76,bpm=82;
+  try{if(localStorage.getItem('montaggio-music')==='off')wantOn=false}catch(e){}
+  var CH=[{r:36,v:[52,55,59,62]},{r:33,v:[55,59,60,64]},{r:38,v:[53,57,60,64]},{r:31,v:[53,57,59,64]},
+          {r:40,v:[55,59,62,66]},{r:33,v:[55,59,61,64]},{r:38,v:[53,57,60,64]},{r:31,v:[53,57,59,64]}];
+  function f(n){return 440*Math.pow(2,(n-69)/12)}
+  function mkNoise(){var b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+  var nb=null;
+  function env(g,t,a,peak,dur){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+  function out(node,wet){node.connect(master);if(wet){var w=ac.createGain();w.gain.value=wet;node.connect(w);w.connect(send)}}
+  function keys(t,n,dur,vel){
+    var fr=f(n),g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();
+    o.type='sine';o.frequency.value=fr;o2.type='sine';o2.frequency.value=fr*4;
+    env(g,t,.008,vel*.11,dur);env(g2,t,.004,vel*.035,.35);
+    o.connect(g);o2.connect(g2);g2.connect(g);out(g,.5);
+    o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
+  }
+  function bass(t,n,dur){
+    var g=ac.createGain(),o=ac.createOscillator(),lp=ac.createBiquadFilter();
+    o.type='triangle';o.frequency.value=f(n);lp.type='lowpass';lp.frequency.value=520;
+    env(g,t,.012,.34,dur);o.connect(lp);lp.connect(g);out(g,.05);o.start(t);o.stop(t+dur+.05);
+  }
+  function lead(t,n,dur,vel){
+    var g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter(),lfo=ac.createOscillator(),lg=ac.createGain();
+    o.type='triangle';o.frequency.value=f(n);o2.type='sine';o2.frequency.value=f(n)*2.003;
+    lfo.frequency.value=4.8;lg.gain.value=f(n)*.006;lfo.connect(lg);lg.connect(o.frequency);
+    lp.type='lowpass';lp.frequency.value=2100;
+    env(g,t,.05,vel*.1,dur);o.connect(lp);o2.connect(lp);lp.connect(g);out(g,.7);
+    o.start(t);o2.start(t);lfo.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);lfo.stop(t+dur+.05);
+  }
+  function brush(t,vel,hp,len){
+    var src=ac.createBufferSource(),g=ac.createGain(),h=ac.createBiquadFilter();
+    src.buffer=nb;h.type='highpass';h.frequency.value=hp;
+    env(g,t,.004,vel*.05,len);src.connect(h);h.connect(g);out(g,.12);src.start(t);src.stop(t+len+.05);
+  }
+  function stepTime(i){var beat=60/bpm;return start+Math.floor(i/2)*beat+(i%2?beat*.64:0)}
+  function play(i,t){
+    var bar=Math.floor(i/8)%8,k=i%8,c=CH[bar],nx=CH[(bar+1)%8],beat=60/bpm;
+    // contrabbasso che cammina
+    if(k%2===0){
+      var q=k/2,n=q===0?c.r:q===1?c.r+7:q===2?c.r+12:(nx.r+(c.r<nx.r?-1:1));
+      bass(t,n,beat*.92);
+    }
+    // piano elettrico: accordo lungo sul primo tempo, colpi sincopati
+    if(k===0)c.v.forEach(function(n,j){keys(t+j*.012,n,beat*3.2,.8)});
+    if(k===3&&Math.random()<.75)c.v.forEach(function(n){keys(t,n+0,beat*.7,.5)});
+    if(k===5&&Math.random()<.35)c.v.slice(1).forEach(function(n){keys(t,n,beat*.6,.4)});
+    // spazzole: ride swing e "chick" sui tempi 2 e 4
+    if(k%2===0)brush(t,.9,5200,.16);
+    if(k===3||k===7)brush(t,.5,6200,.1);
+    if(k===2||k===6)brush(t,.7,2600,.09);
+    // melodia sparsa che segue l'accordo
+    var pool=[];c.v.forEach(function(n){pool.push(n+12,n+24)});pool.push(c.v[3]+14);
+    var pr={0:.45,1:.2,2:.3,3:.35,4:.25,5:.3,6:.2,7:.2}[k];
+    if(Math.random()<pr){
+      pool.sort(function(a,b){return Math.abs(a-lastMel)-Math.abs(b-lastMel)});
+      var pick=pool[Math.min(pool.length-1,Math.floor(Math.random()*Math.random()*5))];
+      lastMel=pick;lead(t,pick,beat*(.7+Math.random()*1.1),.55+Math.random()*.4);
+    }
+  }
+  function tick(){
+    if(!ac||ac.state!=='running')return;
+    while(stepTime(s)<ac.currentTime+.4){play(s,Math.max(stepTime(s),ac.currentTime));s++}
+  }
+  function init(){
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    var comp=ac.createDynamicsCompressor();comp.connect(master);
+    send=ac.createGain();send.gain.value=1;
+    var cv=ac.createConvolver(),len=ac.sampleRate*2.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+    cv.buffer=ir;send.connect(cv);var rg=ac.createGain();rg.gain.value=.5;cv.connect(rg);rg.connect(master);
+    nb=mkNoise();return true;
+  }
+  function go(){
+    if(!wantOn)return;
+    try{
+      if(!ac&&!init())return;
+      ac.resume();
+      if(!running){running=true;s=0;start=ac.currentTime+.15;tm=setInterval(tick,120)}
+      master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.6);
+    }catch(e){}
+  }
+  function stop(){
+    if(!ac)return;
+    master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.12);
+  }
+  function btn(){
+    var b=document.getElementById('mute');if(!b)return;
+    b.setAttribute('aria-pressed',wantOn?'true':'false');
+    b.setAttribute('aria-label',wantOn?'Musica attiva: tocca per silenziare':'Musica spenta: tocca per riattivare');
+    b.classList.toggle('off',!wantOn);
+  }
+  function toggle(){
+    wantOn=!wantOn;
+    try{localStorage.setItem('montaggio-music',wantOn?'on':'off')}catch(e){}
+    if(wantOn)go();else stop();
+    btn();
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!ac)return;
+    if(document.hidden)ac.suspend();else if(wantOn)ac.resume();
+  });
+  function arm(){
+    var first=function(){document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);go()};
+    document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
+  }
+  btn();arm();
+  document.getElementById('mute').addEventListener('click',function(e){e.stopPropagation();toggle()});
+  return {toggle:toggle};
+})();
+
+/* ---------- installazione come app ---------- */
+var installEv=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();installEv=e;var b=document.getElementById('install');if(b)b.hidden=false;
+});
+document.getElementById('install').addEventListener('click',function(){
+  if(!installEv)return;installEv.prompt();installEv.userChoice.finally(function(){installEv=null;document.getElementById('install').hidden=true});
+});
+window.addEventListener('appinstalled',function(){var b=document.getElementById('install');if(b)b.hidden=true});
+
 load(0,true);
+
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 </script>
 

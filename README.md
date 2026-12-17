@@ -33,6 +33,17 @@ A ogni inizio livello i pezzi della scatola vengono rimescolati con un'animazion
 
 Quando c'è un pannello posteriore (libreria, comodino, scaffale, scrivania, cassettiera, armadio) il montaggio ha tre passaggi in più: ruotare il mobile a faccia in giù, infilare 4 chiodi negli angoli del pannello e rimettere il mobile in piedi.
 
+## Installare come app
+
+Il gioco è una PWA: aperto da un indirizzo https (per esempio GitHub Pages) si può installare e poi funziona anche senza rete.
+
+- Android / Chrome: compare il pulsante "Installa" in alto, oppure menu ⋮ → Installa app.
+- iPhone / Safari: Condividi → Aggiungi alla schermata Home.
+
+## Musica
+
+La colonna sonora smooth jazz (piano elettrico, contrabbasso, spazzole e una melodia che improvvisa sull'armonia) è composta e sintetizzata dal gioco stesso con Web Audio: non ci sono file audio, quindi nessun diritto da gestire e funziona offline. Parte al primo tocco e si silenzia con il pulsante ♪ in alto; la scelta viene ricordata.
+
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.

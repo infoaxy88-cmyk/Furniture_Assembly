@@ -1,0 +1,17 @@
+{
+  "name": "Förniture Åssembly",
+  "short_name": "Furniture",
+  "description": "Gioco di montaggio di mobili in kit: segui il manuale, trascina i pezzi, avvita e guadagna punti.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ECEDE8",
+  "theme_color": "#ECEDE8",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
