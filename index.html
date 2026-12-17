@@ -90,7 +90,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 
 .stage-wrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;overflow:hidden;
   background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:20px 20px}
-#stage{display:block;width:100%;height:auto;max-height:72vh}
+#stage,#stage2{display:block;width:100%;height:auto;max-height:72vh}
 .o{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ico .o{stroke-width:2.2px;vector-effect:non-scaling-stroke}
 .wood-t{fill:var(--wt)} .wood-l{fill:var(--wl)} .wood-r{fill:var(--wr)}
@@ -136,10 +136,16 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 .chip[data-empty="true"]{opacity:.3;pointer-events:none}
 .chip[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
 .ico{display:block;overflow:visible}
-.dragger{position:fixed;left:0;top:0;z-index:50;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.dragger{position:fixed;left:0;top:0;z-index:80;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
 
 .overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,12,16,.6)}
 .overlay[hidden]{display:none}
+.subcard{width:100%;max-width:1040px;max-height:100%;overflow:auto;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:16px;display:grid;gap:12px}
+.subhead{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.subhead h2{margin:0;font:800 1.4rem/1.1 var(--display);letter-spacing:-.02em}
+.subhead .pts{font:700 .72rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.subhead .pts b{font:800 1.3rem var(--display);color:var(--ink);margin-left:6px;letter-spacing:0}
+.subnote{margin:0;color:var(--ink-2);font-size:.9rem}
 .card{width:100%;max-width:440px;max-height:calc(100% - 8px);overflow:auto;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:22px 22px 20px;display:grid;gap:14px}
 .card h2{margin:0;font:800 1.7rem/1.05 var(--display);letter-spacing:-.02em;text-wrap:balance}
 .card p{margin:0;color:var(--ink-2)}
@@ -194,13 +200,30 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
   </div>
 </div>
 <div class="overlay" id="result" hidden></div>
+<div class="overlay" id="subov" hidden>
+  <div class="subcard" role="dialog" aria-labelledby="subt">
+    <div class="subhead"><h2 id="subt">Sotto-montaggio · il cassetto</h2><span class="pts">Punti<b id="subscore">0</b></span></div>
+    <p class="subnote">Assembla un cassetto prima di montarlo nel mobile. Gli altri seguono lo stesso schema.</p>
+    <div class="board">
+      <section class="manual" id="manual2" aria-live="polite"></section>
+      <section class="stage-wrap" id="stagewrap2">
+        <svg id="stage2" viewBox="0 0 480 380" role="img" aria-label="Il cassetto in costruzione"><g id="scene2"></g><g id="fx2"></g></svg>
+        <div class="toast" id="toast2" role="status"></div>
+      </section>
+    </div>
+    <section class="tray" aria-label="I pezzi del cassetto">
+      <h2>I pezzi del cassetto</h2>
+      <div class="chips" id="chips2"></div>
+    </section>
+  </div>
+</div>
 
 <script>
 (function(){
 'use strict';
 var W=480,H=380,K=.866,NS='http://www.w3.org/2000/svg';
 function $(s){return document.querySelector(s)}
-var svg=$('#stage'),scene=$('#scene'),fx=$('#fx'),wrap=$('#stagewrap'),manual=$('#manual'),chipsEl=$('#chips');
+var svg=$('#stage'),scene=$('#scene'),fx=$('#fx'),wrap=$('#stagewrap'),manual=$('#manual'),chipsEl=$('#chips'),toastEl=$('#toast'),scoreEl=$('#score');
 
 /* ---------- proiezione isometrica: x va a destra in basso, y a sinistra in basso, z in alto ---------- */
 function mkpr(ox,oy,sc){sc=sc||1;var f=function(x,y,z){return [ox+(x-y)*K*sc,oy+((x+y)*.5-z)*sc]};f.sc=sc;return f}
@@ -224,6 +247,10 @@ function outline(pr,x,y,z,w,d,h){
          '<polygon class="ghostslot" points="'+pts([pr(x+w,y,zt),pr(x+w,y+d,zt),pr(x+w,y+d,z),pr(x+w,y,z)])+'"/>'+
          '<polygon class="ghostslot" points="'+pts([pr(x,y,zt),pr(x+w,y,zt),pr(x+w,y+d,zt),pr(x,y+d,zt)])+'"/>';
 }
+function drawer(pr,x,y,z,w,d,h){
+  var t=3,hh=h-3,sd=d-2*t;
+  return box(pr,x,y,z,w,d,3,'hb')+box(pr,x,y,z+3,w,t,hh,'wood')+box(pr,x,y+t,z+3,t,sd,hh,'wood')+box(pr,x+w-t,y+t,z+3,t,sd,hh,'wood')+box(pr,x,y+d-t,z+3,w,t,hh,'wood');
+}
 function cyl(px,py,r,h,tc,sc){
   var rx=r*1.2247,ry=r*.7071;
   return '<path class="o '+sc+'" d="M'+(px-rx).toFixed(1)+' '+py.toFixed(1)+'A'+rx.toFixed(1)+' '+ry.toFixed(1)+' 0 0 0 '+(px+rx).toFixed(1)+' '+py.toFixed(1)+'V'+(py-h).toFixed(1)+'A'+rx.toFixed(1)+' '+ry.toFixed(1)+' 0 0 0 '+(px-rx).toFixed(1)+' '+(py-h).toFixed(1)+'Z"/>'+
@@ -241,7 +268,7 @@ function dot(pr,face,f,u,v,r){
 }
 
 /* ---------- libreria di pezzi ---------- */
-function PB(name,w,d,h,tone,holes){return{name:name,kind:'box',w:w,d:d,h:h,tone:tone,holes:holes}}
+function PB(name,w,d,h,tone,holes,hollow){return{name:name,kind:'box',w:w,d:d,h:h,tone:tone,holes:holes,hollow:hollow}}
 function PS(name,len){return{name:name,kind:'screw',len:len}}
 function bb(k){
   var p=cur.parts[k];
@@ -259,7 +286,7 @@ function drawPart(k,pr,x,y,z,holes){
     s+='<path class="slotl" d="M'+(px-4*K).toFixed(1)+' '+(hc-2).toFixed(1)+'L'+(px+4*K).toFixed(1)+' '+(hc+2).toFixed(1)+'M'+(px+4*K).toFixed(1)+' '+(hc-2).toFixed(1)+'L'+(px-4*K).toFixed(1)+' '+(hc+2).toFixed(1)+'"/>';
     return s;
   }
-  s=box(pr,x,y,z,p.w,p.d,p.h,p.tone,true);
+  s=p.hollow?drawer(pr,x,y,z,p.w,p.d,p.h):box(pr,x,y,z,p.w,p.d,p.h,p.tone,true);
   if(holes&&p.holes)p.holes.forEach(function(q){
     if(q.face==='x')s+=dot(pr,'x',x+p.w,y+q.u,z+q.v,4.2);
     else if(q.face==='y')s+=dot(pr,'y',y+p.d,x+q.u,z+q.v,4.2);
@@ -471,7 +498,7 @@ var LEVELS=[
         D:PB('Pannello posteriore',116,4,44,'hb'),
         P:PB('Piano',140,60,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:48},{face:'z',u:134,v:12},{face:'z',u:134,v:48}]),
         Q:PB('Piano piccolo',100,50,12,'wood'),
-        K:PB('Cassetto',96,40,20,'wood'),
+        K:PB('Cassetto',96,40,20,'wood',null,true),
         M:PB('Maniglia',14,8,8,'metal',[{face:'y',u:7,v:4}]),
         C:PS('Vite',14),F:PS('Vite lunga',26)},
  box:{A:2,G:1,D:1,P:1,Q:1,K:1,M:1,C:5,F:2},
@@ -480,7 +507,7 @@ var LEVELS=[
   {part:'D',text:'Appoggia il pannello posteriore tra i laterali, a metà altezza.'},
   {part:'P',text:'Appoggia il piano sopra i pannelli laterali.'},
   {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
-  {part:'K',text:'Infila il cassetto sotto il piano, tra i pannelli.'},
+  {part:'K',sub:{w:96,d:40,h:20},text:'Assembla il cassetto, poi infilalo sotto il piano, tra i pannelli.'},
   {part:'M',text:'Appoggia la maniglia al centro del fronte del cassetto.'},
   {part:'F',text:'Fissa la maniglia con la vite lunga. Stringila toccandola 3 volte.'}
  ],
@@ -554,7 +581,7 @@ var LEVELS=[
         D:PB('Pannello posteriore',96,4,130,'hb'),
         B:PB('Ripiano',96,40,10,'wood'),E:PB('Ripiano corto',70,40,10,'wood'),
         P:PB('Piano',120,44,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:32},{face:'z',u:114,v:12},{face:'z',u:114,v:32}]),
-        K:PB('Cassetto',92,38,28,'wood'),J:PB('Cassetto basso',92,38,18,'wood'),
+        K:PB('Cassetto',92,38,28,'wood',null,true),J:PB('Cassetto basso',92,38,18,'wood',null,true),
         M:PB('Maniglia',12,7,7,'metal',[{face:'y',u:6,v:3.5}]),N:PB('Maniglia lunga',30,7,7,'metal',[{face:'y',u:15,v:3.5}]),
         C:PS('Vite',14),F:PS('Vite lunga',26)},
  box:{A:2,G:1,D:1,B:3,E:1,P:1,K:3,J:1,M:3,N:1,C:5,F:4},
@@ -564,7 +591,7 @@ var LEVELS=[
   {part:'B',text:'Inserisci i 3 ripiani: uno in basso, uno a un terzo e uno a due terzi dell\'altezza.'},
   {part:'P',text:'Appoggia il piano superiore sopra i fianchi.'},
   {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
-  {part:'K',text:'Infila i 3 cassetti nei tre vani, dal basso verso l\'alto.'},
+  {part:'K',sub:{w:92,d:38,h:28},text:'Assembla un cassetto, poi infila i 3 cassetti nei tre vani, dal basso verso l\'alto.'},
   {part:'M',text:'Appoggia una maniglia al centro del fronte di ogni cassetto.'},
   {part:'F',text:'Fissa ogni maniglia con una vite lunga. Stringile toccandole 2 volte.'}
  ],
@@ -728,18 +755,60 @@ var LEVELS=[
 }
 ];
 
+/* ---------- sotto-montaggio del cassetto ---------- */
+function makeDrawerSub(sp){
+  var w=sp.w,d=sp.d,h=sp.h,t=3,hh=h-3,sd=d-2*t,mid=3+hh/2;
+  var sc=Math.min(3.2,400/((w+d)*K),300/(h+(w+d)*.5));
+  var ox=240-((w-d)*K/2)*sc,oy=190-(((w+d)/2-h)/2)*sc;
+  return {id:0,sub:true,name:'Cassetto',short:'Cassetto',art:'SOTTO-MONTAGGIO',par:60,ox:ox,oy:oy,sc:sc,
+   parts:{F:PB('Fondo',w,d,3,'hb'),R:PB('Pannello posteriore',w,t,hh,'wood'),L:PB('Fianco',t,sd,hh,'wood'),
+          Z:PB('Frontale',w,t,hh,'wood',[{face:'y',u:8,v:hh/2},{face:'y',u:w-8,v:hh/2}]),
+          Y:PB('Fianco corto',t,sd-14,hh,'wood'),X:PB('Frontale basso',w,t,hh-8,'wood'),C:PS('Vite',14)},
+   box:{F:1,R:1,L:2,Z:1,Y:1,X:1,C:3},
+   steps:[
+    {part:'F',text:'Appoggia il fondo sul piano di lavoro, sull\'impronta.'},
+    {part:'R',text:'Appoggia il pannello posteriore sul bordo lungo del fondo, dalla parte opposta a te.'},
+    {part:'L',text:'Appoggia i due fianchi sui bordi corti del fondo, uno per lato.'},
+    {part:'Z',text:'Appoggia il frontale davanti, tra i due fianchi.'},
+    {part:'C',text:'Metti una vite in ognuno dei due fori marroni del frontale. Stringile toccandole 2 volte.'}
+   ],
+   slots:function(pr){
+    var s=[],c;
+    c=pr(w/2,d/2,1.5);s.push({id:'fb',part:'F',step:0,z:1,g:{x:0,y:0,z:0},cx:c[0],cy:c[1],r:16});
+    c=pr(w/2,t/2,mid);s.push({id:'bk',part:'R',step:1,z:2,g:{x:0,y:0,z:3},cx:c[0],cy:c[1],r:14,req:['fb']});
+    c=pr(t/2,d/2,mid);s.push({id:'sl',part:'L',step:2,z:3,g:{x:0,y:t,z:3},cx:c[0],cy:c[1],r:14,req:['fb']});
+    c=pr(w-t/2,d/2,mid);s.push({id:'sr',part:'L',step:2,z:4,g:{x:w-t,y:t,z:3},cx:c[0],cy:c[1],r:14,req:['fb']});
+    c=pr(w/2,d-t/2,mid);s.push({id:'fr',part:'Z',step:3,z:5,g:{x:0,y:d-t,z:3},cx:c[0],cy:c[1],r:14,req:['sl','sr','bk']});
+    [8,w-8].forEach(function(x,i){
+      c=pr(x,d,mid);
+      s.push({id:'sc'+i,part:'C',step:4,z:10+i,g:{face:'y',f:d,u:x,v:mid},cx:c[0],cy:c[1],r:5,req:['fr'],tn:2});
+    });
+    return s;
+   },
+   pre:function(S,pr){
+    var m=6,h='<polygon class="floorfill" points="'+pts([pr(-m,-m,0),pr(w+m,-m,0),pr(w+m,d+m,0),pr(-m,d+m,0)])+'"/>';
+    if(!S.by.fb.filled)h+='<polygon class="foot" points="'+pts([pr(0,0,0),pr(w,0,0),pr(w,d,0),pr(0,d,0)])+'"/>';
+    return h;
+   },
+   post:function(S,pr){return ''}
+  };
+}
+
 /* ---------- stato ---------- */
 var idx=0,cur=LEVELS[0],S=null,sel=null,drag=null,ghost=null,hintTimer=null,toastTimer=null;
 var best={};
 try{best=JSON.parse(localStorage.getItem('montaggio-best')||'{}')}catch(e){best={}}
 function saveBest(){try{localStorage.setItem('montaggio-best',JSON.stringify(best))}catch(e){}}
 
+function makeState(level,started){
+  var sl=level.slots(level.pr).map(function(s){s.filled=false;s.t=0;s.r*=(level.sc||1);return s});
+  var by={};sl.forEach(function(s){by[s.id]=s});
+  return {step:0,score:0,errors:0,streak:0,done:false,busy:false,flipped:false,hint:false,last:null,
+     slots:sl,by:by,inv:Object.assign({},level.box),started:started,t0:performance.now(),elapsed:0,subDone:{}};
+}
 function load(i,intro){
   idx=i;cur=LEVELS[i];cur.pr=mkpr(cur.ox,cur.oy,cur.sc);
-  var sl=cur.slots(cur.pr).map(function(s){s.filled=false;s.t=0;s.r*=(cur.sc||1);return s});
-  var by={};sl.forEach(function(s){by[s.id]=s});
-  S={step:0,score:0,errors:0,streak:0,done:false,busy:false,flipped:false,hint:false,last:null,
-     slots:sl,by:by,inv:Object.assign({},cur.box),started:!intro,t0:performance.now(),elapsed:0};
+  S=makeState(cur,!intro);
   sel=null;
   $('#result').hidden=true;$('#intro').hidden=!intro;
   $('#time').textContent='0:00';
@@ -811,7 +880,8 @@ function renderManual(){
   }
   var dots=steps.map(function(_,j){return '<li class="'+(j<S.step?'done':j===S.step&&!S.done?'now':'')+'">'+(j<S.step?'✓':(j+1))+'</li>'}).join('');
   var canFlip=!!st.flip&&S.step===i&&!S.done&&!S.busy&&S.started;
-  var btns=(st.flip?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
+  var needSub=!!st.sub&&!S.subDone[i]&&!S.done&&S.started;
+  var btns=(needSub?'<button class="btn" id="subbtn">Assembla il cassetto</button>':'')+(st.flip?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
            '<button class="btn ghost" id="hint"'+(S.done||!S.started?' disabled':'')+'>Suggerimento −30</button>';
   manual.innerHTML='<div class="mtop"><span>'+cur.art+' · '+cur.name+'</span><span>Pagina '+(i+1)+'/'+total+'</span></div>'+
     '<div class="mmain"><div class="stepnum">'+(i+1)+'</div>'+need+'</div>'+
@@ -835,12 +905,12 @@ function renderLevels(){
     return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Completa il livello precedente per sbloccarlo"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':''):LOCK)+'</button>';
   }).join('');
 }
-function setScore(){$('#score').textContent=S.score}
+function setScore(){scoreEl.textContent=S.score}
 function render(){renderStage();renderManual();renderTray();setScore()}
 
 /* ---------- feedback ---------- */
 function toast(msg,kind){
-  var t=$('#toast');t.textContent=msg;t.className='toast show'+(kind?' '+kind:'');
+  var t=toastEl;t.textContent=msg;t.className='toast show'+(kind?' '+kind:'');
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},1800);
 }
 function floater(x,y,txt,neg){
@@ -863,7 +933,11 @@ function afterAction(){
   var st=cur.steps[S.step];
   if(st&&!st.flip&&stepDone(S.step)){
     S.step++;S.hint=false;
-    if(S.step<cur.steps.length){toast('Passaggio completato','good')}
+    if(S.step<cur.steps.length){
+      toast('Passaggio completato','good');
+      var ns=cur.steps[S.step];
+      if(ns&&ns.sub&&!S.subDone[S.step])setTimeout(openSub,800);
+    }
   }
   if(S.step>=cur.steps.length&&!S.done){finish();return}
   render();
@@ -879,6 +953,8 @@ function dist(p,s){return Math.hypot(p.x-s.cx,p.y-s.cy)}
 function drop(k,p){
   if(S.done||S.busy||!S.started)return;
   if(p.x<0||p.x>W||p.y<0||p.y>H)return;
+  var cs=cur.steps[S.step];
+  if(cs&&cs.sub&&!S.subDone[S.step]){openSub();return}
   var c=S.slots.filter(function(s){return !s.filled&&dist(p,s)<=s.r});
   if(!c.length)return;
   c.sort(function(a,b){return dist(p,a)-dist(p,b)});
@@ -923,6 +999,7 @@ function flip(){
 }
 function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function finish(){
+  if(S.sub){finishSub();return}
   S.done=true;S.elapsed=(performance.now()-S.t0)/1000;
   var bonus=Math.max(0,Math.round(cur.par-S.elapsed))*4;
   var total=S.score+bonus;
@@ -977,14 +1054,40 @@ function endDrag(e,cancel){
   drop(d.k,toStage(e.clientX,e.clientY-d.off));
   renderTray();
 }
+var subCtx=null;
+var UI0={svg:svg,scene:scene,fx:fx,wrap:wrap,manual:manual,chipsEl:chipsEl,toastEl:toastEl,scoreEl:scoreEl};
+var UI1={svg:$('#stage2'),scene:$('#scene2'),fx:$('#fx2'),wrap:$('#stagewrap2'),manual:$('#manual2'),chipsEl:$('#chips2'),toastEl:$('#toast2'),scoreEl:$('#subscore')};
+function setUI(u){svg=u.svg;scene=u.scene;fx=u.fx;wrap=u.wrap;manual=u.manual;chipsEl=u.chipsEl;toastEl=u.toastEl;scoreEl=u.scoreEl}
+function openSub(){
+  var st=cur.steps[S.step];
+  if(subCtx||!st||!st.sub||S.subDone[S.step]||S.busy||S.done)return;
+  clearTimeout(hintTimer);S.hint=false;
+  subCtx={cur:cur,S:S,step:S.step};
+  S.busy=true;sel=null;
+  var sub=makeDrawerSub(st.sub);sub.pr=mkpr(sub.ox,sub.oy,sub.sc);
+  cur=sub;S=makeState(sub,true);S.sub=true;
+  setUI(UI1);$('#subov').hidden=false;
+  render();
+}
+function finishSub(){
+  S.done=true;render();toast('Cassetto montato','good');
+  setTimeout(closeSub,1100);
+}
+function closeSub(){
+  var sb=S,c=subCtx;if(!c)return;subCtx=null;
+  cur=c.cur;S=c.S;setUI(UI0);sel=null;
+  $('#subov').hidden=true;
+  S.busy=false;S.subDone[c.step]=true;S.score+=sb.score;S.errors+=sb.errors;S.streak=0;
+  render();toast('Cassetto montato. Gli altri seguono lo stesso schema','good');
+}
 function onUp(e){endDrag(e,false)}
 function onCancel(e){endDrag(e,true)}
-chipsEl.addEventListener('pointerdown',function(e){
+function chipsDown(e){
   var c=e.target.closest('.chip');
   if(!c||!S||S.done||S.busy||!S.started||c.dataset.empty==='true')return;
   if(e.pointerType==='mouse'&&e.button!==0)return;
   e.preventDefault();
-  var k=c.dataset.k,sc=svg.getBoundingClientRect().width/W;
+  var k=c.dataset.k,sc=svg.getBoundingClientRect().width/W*(cur.sc||1);
   ghost=document.createElement('div');ghost.className='dragger';ghost.innerHTML=icon(k,sc);
   document.body.appendChild(ghost);
   drag={k:k,x0:e.clientX,y0:e.clientY,off:e.pointerType==='touch'?44:0};
@@ -992,23 +1095,30 @@ chipsEl.addEventListener('pointerdown',function(e){
   window.addEventListener('pointermove',onMove);
   window.addEventListener('pointerup',onUp);
   window.addEventListener('pointercancel',onCancel);
-});
-chipsEl.addEventListener('keydown',function(e){
+}
+function chipsKey(e){
   if(e.key!=='Enter'&&e.key!==' ')return;
   var c=e.target.closest('.chip');if(!c)return;
   e.preventDefault();sel=(sel===c.dataset.k)?null:c.dataset.k;renderTray();
-});
-svg.addEventListener('click',function(e){
+}
+function svgClick(e){
   var t=e.target.closest('[data-tap]');
   if(t){tap(t.getAttribute('data-tap'));return}
   if(sel&&S&&!S.done){
     var k=sel;sel=null;
     drop(k,toStage(e.clientX,e.clientY));renderTray();
   }
-});
-manual.addEventListener('click',function(e){
+}
+function manualClick(e){
   if(e.target.closest('#hint'))hint();
   else if(e.target.closest('#flip'))flip();
+  else if(e.target.closest('#subbtn'))openSub();
+}
+[UI0,UI1].forEach(function(u){
+  u.chipsEl.addEventListener('pointerdown',chipsDown);
+  u.chipsEl.addEventListener('keydown',chipsKey);
+  u.svg.addEventListener('click',svgClick);
+  u.manual.addEventListener('click',manualClick);
 });
 $('#levels').addEventListener('click',function(e){
   var b=e.target.closest('.lv');if(!b)return;
@@ -1023,7 +1133,7 @@ $('#result').addEventListener('click',function(e){
   else if(e.target.closest('#first'))load(0,false);
 });
 setInterval(function(){
-  if(S&&S.started&&!S.done){S.elapsed=(performance.now()-S.t0)/1000;$('#time').textContent=fmt(S.elapsed)}
+  if(S&&S.started&&!S.done&&!S.sub){S.elapsed=(performance.now()-S.t0)/1000;$('#time').textContent=fmt(S.elapsed)}
 },250);
 
 load(0,true);

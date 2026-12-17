@@ -27,6 +27,8 @@ Si sblocca un livello alla volta: il successivo si apre completando quello in co
 9. Letto a castello Kojan
 10. Armadio Stor
 
+Nei livelli 6 e 8 i cassetti sono cavi e vanno montati: allo step del cassetto si apre un riquadro di sotto-montaggio (fondo, retro, due fianchi, frontale, viti a stella) da completare prima di proseguire.
+
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
