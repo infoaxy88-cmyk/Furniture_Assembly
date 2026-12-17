@@ -24,6 +24,8 @@ Si sblocca un livello alla volta: il successivo si apre completando quello in co
 6. Scrivania Skrif
 7. Letto Sömn
 8. Cassettiera Låda
+9. Letto a castello Kojan
+10. Armadio Stor
 
 ## Sviluppo
 

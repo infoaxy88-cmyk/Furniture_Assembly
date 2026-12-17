@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Otto livelli in vista isometrica.">
+<meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Dieci livelli in vista isometrica.">
 <meta name="theme-color" content="#ECEDE8">
 <style>[hidden]{display:none!important}html{color-scheme:light dark}body{margin:0;font-family:system-ui,sans-serif}</style>
 <title>Furniture Assembly</title>
@@ -601,6 +601,130 @@ var LEVELS=[
   return h;
  },
  post:function(S,pr){return ''}
+},
+{id:9,name:'Letto a castello Kojan',short:'Castello',art:'ART. 909',par:330,ox:200,oy:203,sc:1.2,
+ parts:{B:PB('Montante',14,14,140,'wood'),A:PB('Montante corto',14,14,90,'wood'),
+        R:PB('Traversa',122,8,20,'wood',[{face:'y',u:24,v:10},{face:'y',u:98,v:10}]),
+        Q:PB('Traversa corta',90,8,20,'wood',[{face:'y',u:14,v:10},{face:'y',u:76,v:10}]),
+        L:PB('Pianale',122,64,4,'wood'),N:PB('Pianale corto',100,64,4,'wood'),
+        W:PB('Barriera',122,4,24,'wood'),
+        S:PB('Scaletta',6,40,110,'wood',[{face:'x',u:20,v:45},{face:'x',u:20,v:95}]),
+        C:PS('Vite',14),F:PS('Vite lunga',26)},
+ box:{B:4,A:1,R:4,Q:1,L:2,N:1,W:1,S:1,C:9,F:3},
+ steps:[
+  {part:'B',text:'Metti in piedi i 4 montanti alti sulle impronte a terra.'},
+  {part:'R',text:'Appoggia le 4 traverse tra i montanti: due in basso e due in alto, davanti e dietro.'},
+  {part:'C',text:'Metti una vite in ognuno degli 8 fori marroni delle traverse. Stringile toccandole 3 volte.'},
+  {part:'L',text:'Appoggia i due pianali tra le traverse: uno in basso e uno in alto.'},
+  {part:'W',text:'Appoggia la barriera davanti, sopra la traversa alta.'},
+  {part:'S',text:'Appoggia la scaletta sul lato corto del letto, contro i montanti.'},
+  {part:'F',text:'Fissa la scaletta con le 2 viti lunghe, nei fori marroni. Stringile toccandole 3 volte.'}
+ ],
+ slots:function(pr){
+  var s=[],c,P=[[0,0,1],[136,0,4],[0,66,3],[136,66,6]],posts=['p0','p1','p2','p3'];
+  P.forEach(function(p,i){
+    c=pr(p[0]+7,p[1]+7,70);
+    s.push({id:'p'+i,part:'B',step:0,z:p[2],g:{x:p[0],y:p[1],z:0},cx:c[0],cy:c[1],r:38});
+  });
+  var R=[['rb0',0,20,2],['rb1',0,90,2.2],['rf0',72,20,5],['rf1',72,90,5.2]];
+  R.forEach(function(a){
+    c=pr(75,a[1]+4,a[2]+10);
+    s.push({id:a[0],part:'R',step:1,z:a[3],g:{x:14,y:a[1],z:a[2]},cx:c[0],cy:c[1],r:36,req:posts});
+  });
+  R.forEach(function(a){
+    var f=a[1]===0?8:80;
+    (a[1]===0&&a[2]===20?[88,116]:[38,112]).forEach(function(x,j){
+      c=pr(x,f,a[2]+10);
+      s.push({id:'s'+a[0]+j,part:'C',step:2,z:10+j,g:{face:'y',f:f,u:x,v:a[2]+10},cx:c[0],cy:c[1],r:13,req:[a[0]],tn:3});
+    });
+  });
+  var rails=['rb0','rb1','rf0','rf1'];
+  c=pr(75,40,28);s.push({id:'pl0',part:'L',step:3,z:3.4,g:{x:14,y:8,z:26},cx:c[0],cy:c[1],r:40,req:rails});
+  c=pr(75,40,98);s.push({id:'pl1',part:'L',step:3,z:3.6,g:{x:14,y:8,z:96},cx:c[0],cy:c[1],r:40,req:rails});
+  c=pr(75,78,122);s.push({id:'gd',part:'W',step:4,z:5.5,g:{x:14,y:76,z:110},cx:c[0],cy:c[1],r:40,req:['rf1']});
+  c=pr(153,40,55);s.push({id:'ld',part:'S',step:5,z:7,g:{x:150,y:20,z:0},cx:c[0],cy:c[1],r:46,req:posts});
+  [45,95].forEach(function(v,i){
+    c=pr(156,40,v);
+    s.push({id:'ls'+i,part:'F',step:6,z:13,g:{face:'x',f:156,u:40,v:v},cx:c[0],cy:c[1],r:13,req:['ld'],tn:3});
+  });
+  return s;
+ },
+ pre:function(S,pr){
+  var h='<polygon class="floorfill" points="'+pts([pr(-14,-14,0),pr(172,-14,0),pr(172,96,0),pr(-14,96,0)])+'"/>';
+  [['p0',0,0],['p1',136,0],['p2',0,66],['p3',136,66]].forEach(function(a){
+    if(!S.by[a[0]].filled)h+='<polygon class="foot" points="'+pts([pr(a[1],a[2],0),pr(a[1]+14,a[2],0),pr(a[1]+14,a[2]+14,0),pr(a[1],a[2]+14,0)])+'"/>';
+  });
+  return h;
+ },
+ post:function(S,pr){return ''}
+},
+{id:10,name:'Armadio Stor',short:'Armadio',art:'ART. 1010',par:420,ox:190,oy:239,sc:1.25,
+ parts:{A:PB('Fianco alto',14,44,160,'wood'),G:PB('Fianco corto',14,44,110,'wood'),
+        D:PB('Pannello posteriore',112,4,160,'hb'),
+        B:PB('Base',112,40,12,'wood'),
+        V:PB('Divisorio',10,40,148,'wood'),Y:PB('Divisorio corto',10,40,100,'wood'),
+        S:PB('Ripiano',51,40,10,'wood'),E:PB('Ripiano lungo',70,40,10,'wood'),
+        R:PB('Barra appendiabiti',51,6,6,'metal'),T:PB('Barra corta',30,6,6,'metal'),
+        P:PB('Piano',140,44,12,'wood',[{face:'z',u:7,v:12},{face:'z',u:7,v:32},{face:'z',u:133,v:12},{face:'z',u:133,v:32}]),
+        N:PB('Anta',56,4,148,'wood',[{face:'y',u:8,v:18},{face:'y',u:8,v:128}]),
+        M:PB('Maniglia',6,8,24,'metal',[{face:'y',u:3,v:12}]),K:PB('Maniglia lunga',6,8,40,'metal',[{face:'y',u:3,v:20}]),
+        C:PS('Vite',14),F:PS('Vite lunga',26)},
+ box:{A:2,G:1,D:1,B:1,V:1,Y:1,S:2,E:1,R:1,T:1,P:1,N:2,M:2,K:1,C:5,F:7},
+ steps:[
+  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra.'},
+  {part:'D',text:'Appoggia il pannello posteriore tra i fianchi.'},
+  {part:'B',text:'Appoggia la base tra i fianchi, in basso.'},
+  {part:'V',text:'Metti il divisorio alto al centro, sopra la base.'},
+  {part:'S',text:'Inserisci i due ripiani nel vano di sinistra: uno a metà e uno in alto.'},
+  {part:'R',text:'Appoggia la barra appendiabiti nel vano di destra, in alto.'},
+  {part:'P',text:'Appoggia il piano superiore sopra tutto.'},
+  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
+  {part:'N',text:'Monta le due ante sul fronte, una a sinistra e una a destra.'},
+  {part:'F',text:'Fissa le ante con 2 viti lunghe per ognuna, nei fori marroni sui bordi esterni. Stringile toccandole 2 volte.'},
+  {part:'M',text:'Appoggia una maniglia sul bordo interno di ogni anta.'},
+  {part:'F',text:'Fissa ogni maniglia con una vite lunga. Stringile toccandole 2 volte.'}
+ ],
+ slots:function(pr){
+  var s=[],c;
+  c=pr(7,22,80);s.push({id:'sL',part:'A',step:0,z:2.5,g:{x:0,y:0,z:0},cx:c[0],cy:c[1],r:50});
+  c=pr(133,22,80);s.push({id:'sR',part:'A',step:0,z:7,g:{x:126,y:0,z:0},cx:c[0],cy:c[1],r:50});
+  c=pr(70,2,80);s.push({id:'bk',part:'D',step:1,z:2,g:{x:14,y:0,z:0},cx:c[0],cy:c[1],r:60,req:['sL','sR']});
+  c=pr(70,24,6);s.push({id:'base',part:'B',step:2,z:3,g:{x:14,y:4,z:0},cx:c[0],cy:c[1],r:32,req:['bk']});
+  c=pr(70,24,86);s.push({id:'dv',part:'V',step:3,z:5,g:{x:65,y:4,z:12},cx:c[0],cy:c[1],r:34,req:['base']});
+  [58,108].forEach(function(z0,i){
+    c=pr(40,24,z0+5);
+    s.push({id:'sh'+i,part:'S',step:4,z:4+i*.1,g:{x:14,y:4,z:z0},cx:c[0],cy:c[1],r:22,req:['base']});
+  });
+  c=pr(100,20,141);s.push({id:'rod',part:'R',step:5,z:6,g:{x:75,y:17,z:138},cx:c[0],cy:c[1],r:24,req:['dv']});
+  c=pr(70,22,166);s.push({id:'top',part:'P',step:6,z:9,g:{x:0,y:0,z:160},cx:c[0],cy:c[1],r:56,req:['sL','sR','base']});
+  [[7,12],[7,32],[133,12],[133,32]].forEach(function(p,i){
+    c=pr(p[0],p[1],172);
+    s.push({id:'tz'+i,part:'C',step:7,z:12+i*.1,g:{face:'z',f:172,u:p[0],v:p[1]},cx:c[0],cy:c[1],r:11,req:['top'],tn:3});
+  });
+  c=pr(42,46,86);s.push({id:'dl',part:'N',step:8,z:10,g:{x:14,y:44,z:12},cx:c[0],cy:c[1],r:44,req:['top']});
+  c=pr(98,46,86);s.push({id:'dr',part:'N',step:8,z:10.1,g:{x:70,y:44,z:12},cx:c[0],cy:c[1],r:44,req:['top']});
+  [['dl',22],['dr',118]].forEach(function(a){
+    [30,140].forEach(function(v,j){
+      c=pr(a[1],48,v);
+      s.push({id:'h'+a[0]+j,part:'F',step:9,z:12+j*.1,g:{face:'y',f:48,u:a[1],v:v},cx:c[0],cy:c[1],r:11,req:[a[0]],tn:2});
+    });
+  });
+  [['dl',60],['dr',74]].forEach(function(a){
+    c=pr(a[1]+3,52,86);
+    s.push({id:'m'+a[0],part:'M',step:10,z:11,g:{x:a[1],y:48,z:74},cx:c[0],cy:c[1],r:16,req:[a[0]]});
+    c=pr(a[1]+3,56,86);
+    s.push({id:'k'+a[0],part:'F',step:11,z:13,g:{face:'y',f:56,u:a[1]+3,v:86},cx:c[0],cy:c[1],r:9,tr:9,req:['m'+a[0]],tn:2});
+  });
+  return s;
+ },
+ pre:function(S,pr){
+  var h='<polygon class="floorfill" points="'+pts([pr(-12,-8,0),pr(152,-8,0),pr(152,58,0),pr(-12,58,0)])+'"/>';
+  [['sL',0],['sR',126]].forEach(function(a){
+    if(!S.by[a[0]].filled)h+='<polygon class="foot" points="'+pts([pr(a[1],0,0),pr(a[1]+14,0,0),pr(a[1]+14,44,0),pr(a[1],44,0)])+'"/>';
+  });
+  return h;
+ },
+ post:function(S,pr){return ''}
 }
 ];
 
@@ -654,7 +778,7 @@ function drawSlot(s,pr){
     if(!done){
       inner+='<circle class="track" cx="'+u+'" cy="'+v+'" r="11"/>';
       inner+='<circle class="ring" data-ring="'+s.id+'" cx="'+u+'" cy="'+v+'" r="11" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100*(1-s.t/s.tn))+'"/>';
-      inner+='<circle class="tapzone" data-tap="'+s.id+'" cx="'+u+'" cy="'+v+'" r="16"/>';
+      inner+='<circle class="tapzone" data-tap="'+s.id+'" cx="'+u+'" cy="'+v+'" r="'+(s.tr||16)+'"/>';
     }
     inner+='</g>';
   }else if(enabled(s)){
