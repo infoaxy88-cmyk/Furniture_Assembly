@@ -19,6 +19,9 @@ Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isomet
 3. Tavolo Brio
 4. Comodino Nox
 5. Scaffale Kube
+6. Scrivania Skrif
+7. Letto Sömn
+8. Cassettiera Låda
 
 ## Sviluppo
 

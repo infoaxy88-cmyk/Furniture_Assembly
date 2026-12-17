@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Cinque livelli in vista isometrica.">
+<meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Otto livelli in vista isometrica.">
 <meta name="theme-color" content="#ECEDE8">
 <style>[hidden]{display:none!important}html{color-scheme:light dark}body{margin:0;font-family:system-ui,sans-serif}</style>
 <title>Furniture Assembly</title>
@@ -463,7 +463,144 @@ var LEVELS=[
   return h;
  },
  post:function(S,pr){return ''}
-}];
+},
+{id:6,name:'Scrivania Skrif',short:'Scrivania',art:'ART. 606',par:200,ox:188,oy:175,sc:1.5,
+ parts:{A:PB('Pannello laterale',12,60,68,'wood'),G:PB('Pannello corto',12,60,40,'wood'),
+        D:PB('Pannello posteriore',116,4,44,'hb'),
+        P:PB('Piano',140,60,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:48},{face:'z',u:134,v:12},{face:'z',u:134,v:48}]),
+        Q:PB('Piano piccolo',100,50,12,'wood'),
+        K:PB('Cassetto',96,40,20,'wood'),
+        M:PB('Maniglia',14,8,8,'metal',[{face:'y',u:7,v:4}]),
+        C:PS('Vite',14),F:PS('Vite lunga',26)},
+ box:{A:2,G:1,D:1,P:1,Q:1,K:1,M:1,C:5,F:2},
+ steps:[
+  {part:'A',text:'Metti in piedi i due pannelli laterali sulle impronte a terra.'},
+  {part:'D',text:'Appoggia il pannello posteriore tra i laterali, a metà altezza.'},
+  {part:'P',text:'Appoggia il piano sopra i pannelli laterali.'},
+  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
+  {part:'K',text:'Infila il cassetto sotto il piano, tra i pannelli.'},
+  {part:'M',text:'Appoggia la maniglia al centro del fronte del cassetto.'},
+  {part:'F',text:'Fissa la maniglia con la vite lunga. Stringila toccandola 3 volte.'}
+ ],
+ slots:function(pr){
+  var s=[],c;
+  c=pr(6,30,34);s.push({id:'sL',part:'A',step:0,z:3,g:{x:0,y:0,z:0},cx:c[0],cy:c[1],r:46});
+  c=pr(134,30,34);s.push({id:'sR',part:'A',step:0,z:7,g:{x:128,y:0,z:0},cx:c[0],cy:c[1],r:46});
+  c=pr(70,2,42);s.push({id:'bk',part:'D',step:1,z:2,g:{x:12,y:0,z:20},cx:c[0],cy:c[1],r:44,req:['sL','sR']});
+  c=pr(70,30,74);s.push({id:'top',part:'P',step:2,z:8,g:{x:0,y:0,z:68},cx:c[0],cy:c[1],r:56,req:['sL','sR','bk']});
+  [[6,12],[6,48],[134,12],[134,48]].forEach(function(p,i){
+    c=pr(p[0],p[1],80);
+    s.push({id:'tz'+i,part:'C',step:3,z:12+i,g:{face:'z',f:80,u:p[0],v:p[1]},cx:c[0],cy:c[1],r:11,req:['top'],tn:3});
+  });
+  c=pr(70,34,54);s.push({id:'dr',part:'K',step:4,z:6,g:{x:22,y:14,z:44},cx:c[0],cy:c[1],r:38,req:['top']});
+  c=pr(70,58,54);s.push({id:'kn',part:'M',step:5,z:9,g:{x:63,y:54,z:50},cx:c[0],cy:c[1],r:16,req:['dr']});
+  c=pr(70,62,54);s.push({id:'ks',part:'F',step:6,z:13,g:{face:'y',f:62,u:70,v:54},cx:c[0],cy:c[1],r:10,req:['kn'],tn:3});
+  return s;
+ },
+ pre:function(S,pr){
+  var h='<polygon class="floorfill" points="'+pts([pr(-12,-8,0),pr(152,-8,0),pr(152,70,0),pr(-12,70,0)])+'"/>';
+  [['sL',0],['sR',128]].forEach(function(a){
+    if(!S.by[a[0]].filled)h+='<polygon class="foot" points="'+pts([pr(a[1],0,0),pr(a[1]+12,0,0),pr(a[1]+12,60,0),pr(a[1],60,0)])+'"/>';
+  });
+  return h;
+ },
+ post:function(S,pr){return ''}
+},
+{id:7,name:'Letto Sömn',short:'Letto',art:'ART. 707',par:240,ox:195,oy:145,sc:1.3,
+ parts:{H:PB('Testiera',10,100,70,'wood'),T:PB('Pediera',10,100,40,'wood'),
+        R:PB('Sponda',160,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:134,v:14}]),
+        Q:PB('Sponda corta',120,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:94,v:14}]),
+        S:PB('Asse',12,84,4,'wood'),E:PB('Asse corta',12,60,4,'wood'),
+        C:PS('Vite',14),F:PS('Vite lunga',26)},
+ box:{H:1,T:1,R:2,Q:1,S:7,E:1,C:5,F:2},
+ steps:[
+  {part:'H',text:'Appoggia la testiera, il lato alto del letto, sull\'impronta a sinistra.'},
+  {part:'T',text:'Appoggia la pediera, il lato basso, sull\'impronta di fronte.'},
+  {part:'R',text:'Appoggia le due sponde lunghe tra testiera e pediera, una per lato.'},
+  {part:'C',text:'Metti una vite in ogni foro marrone delle sponde. Stringile toccandole 3 volte.'},
+  {part:'S',text:'Appoggia le 6 assi sul fondo, tra le due sponde, una accanto all\'altra.'}
+ ],
+ slots:function(pr){
+  var s=[],c,both=['hd','ft'];
+  c=pr(5,50,35);s.push({id:'hd',part:'H',step:0,z:1,g:{x:0,y:0,z:0},cx:c[0],cy:c[1],r:50});
+  c=pr(175,50,20);s.push({id:'ft',part:'T',step:1,z:5,g:{x:170,y:0,z:0},cx:c[0],cy:c[1],r:46,req:['hd']});
+  c=pr(90,4,24);s.push({id:'rb',part:'R',step:2,z:2,g:{x:10,y:0,z:14},cx:c[0],cy:c[1],r:42,req:both});
+  c=pr(90,96,24);s.push({id:'rf',part:'R',step:2,z:4,g:{x:10,y:92,z:14},cx:c[0],cy:c[1],r:42,req:both});
+  [['sb',8,'rb'],['sf',100,'rf']].forEach(function(a){
+    [26,144].forEach(function(x,j){
+      c=pr(x,a[1],28);
+      s.push({id:a[0]+j,part:'C',step:3,z:10+j,g:{face:'y',f:a[1],u:x,v:28},cx:c[0],cy:c[1],r:14,req:[a[2]],tn:3});
+    });
+  });
+  for(var k=0;k<6;k++){
+    c=pr(24+k*24+6,50,22);
+    s.push({id:'sl'+k,part:'S',step:4,z:3+k*.1,g:{x:24+k*24,y:8,z:20},cx:c[0],cy:c[1],r:13,req:['rb','rf']});
+  }
+  return s;
+ },
+ pre:function(S,pr){
+  var h='<polygon class="floorfill" points="'+pts([pr(-14,-14,0),pr(194,-14,0),pr(194,114,0),pr(-14,114,0)])+'"/>';
+  [['hd',0],['ft',170]].forEach(function(a){
+    if(!S.by[a[0]].filled)h+='<polygon class="foot" points="'+pts([pr(a[1],0,0),pr(a[1]+10,0,0),pr(a[1]+10,100,0),pr(a[1],100,0)])+'"/>';
+  });
+  return h;
+ },
+ post:function(S,pr){return ''}
+},
+{id:8,name:'Cassettiera Låda',short:'Cassettiera',art:'ART. 808',par:330,ox:195,oy:230,sc:1.35,
+ parts:{A:PB('Fianco alto',12,44,130,'wood'),G:PB('Fianco corto',12,44,90,'wood'),
+        D:PB('Pannello posteriore',96,4,130,'hb'),
+        B:PB('Ripiano',96,40,10,'wood'),E:PB('Ripiano corto',70,40,10,'wood'),
+        P:PB('Piano',120,44,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:32},{face:'z',u:114,v:12},{face:'z',u:114,v:32}]),
+        K:PB('Cassetto',92,38,28,'wood'),J:PB('Cassetto basso',92,38,18,'wood'),
+        M:PB('Maniglia',12,7,7,'metal',[{face:'y',u:6,v:3.5}]),N:PB('Maniglia lunga',30,7,7,'metal',[{face:'y',u:15,v:3.5}]),
+        C:PS('Vite',14),F:PS('Vite lunga',26)},
+ box:{A:2,G:1,D:1,B:3,E:1,P:1,K:3,J:1,M:3,N:1,C:5,F:4},
+ steps:[
+  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra.'},
+  {part:'D',text:'Appoggia il pannello posteriore tra i fianchi.'},
+  {part:'B',text:'Inserisci i 3 ripiani: uno in basso, uno a un terzo e uno a due terzi dell\'altezza.'},
+  {part:'P',text:'Appoggia il piano superiore sopra i fianchi.'},
+  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
+  {part:'K',text:'Infila i 3 cassetti nei tre vani, dal basso verso l\'alto.'},
+  {part:'M',text:'Appoggia una maniglia al centro del fronte di ogni cassetto.'},
+  {part:'F',text:'Fissa ogni maniglia con una vite lunga. Stringile toccandole 2 volte.'}
+ ],
+ slots:function(pr){
+  var s=[],c,zb=[0,43,86],zd=[12,55,98],ord=[[4,3],[6,5],[8,7]];
+  c=pr(6,22,65);s.push({id:'sL',part:'A',step:0,z:2.5,g:{x:0,y:0,z:0},cx:c[0],cy:c[1],r:50});
+  c=pr(114,22,65);s.push({id:'sR',part:'A',step:0,z:8.5,g:{x:108,y:0,z:0},cx:c[0],cy:c[1],r:50});
+  c=pr(60,2,65);s.push({id:'bk',part:'D',step:1,z:2,g:{x:12,y:0,z:0},cx:c[0],cy:c[1],r:56,req:['sL','sR']});
+  zb.forEach(function(z0,i){
+    c=pr(60,24,z0+5);
+    s.push({id:'b'+i,part:'B',step:2,z:[3,5,7][i],g:{x:12,y:4,z:z0},cx:c[0],cy:c[1],r:22,req:['bk']});
+  });
+  c=pr(60,22,136);s.push({id:'top',part:'P',step:3,z:9,g:{x:0,y:0,z:130},cx:c[0],cy:c[1],r:50,req:['b0','b1','b2']});
+  [[6,12],[6,32],[114,12],[114,32]].forEach(function(p,i){
+    c=pr(p[0],p[1],142);
+    s.push({id:'tz'+i,part:'C',step:4,z:12+i*.1,g:{face:'z',f:142,u:p[0],v:p[1]},cx:c[0],cy:c[1],r:11,req:['top'],tn:3});
+  });
+  zd.forEach(function(z0,i){
+    var rq=[['b0','b1'],['b1','b2'],['b2','top']][i];
+    c=pr(60,26,z0+14);
+    s.push({id:'dr'+i,part:'K',step:5,z:[4,6,8][i],g:{x:14,y:6,z:z0},cx:c[0],cy:c[1],r:22,req:rq});
+    c=pr(60,47,z0+14);
+    s.push({id:'kn'+i,part:'M',step:6,z:10+i*.1,g:{x:54,y:44,z:z0+10},cx:c[0],cy:c[1],r:12,req:['dr'+i]});
+    c=pr(60,51,z0+13.5);
+    s.push({id:'ks'+i,part:'F',step:7,z:13+i*.1,g:{face:'y',f:51,u:60,v:z0+13.5},cx:c[0],cy:c[1],r:9,req:['kn'+i],tn:2});
+  });
+  return s;
+ },
+ pre:function(S,pr){
+  var h='<polygon class="floorfill" points="'+pts([pr(-12,-8,0),pr(132,-8,0),pr(132,58,0),pr(-12,58,0)])+'"/>';
+  [['sL',0],['sR',108]].forEach(function(a){
+    if(!S.by[a[0]].filled)h+='<polygon class="foot" points="'+pts([pr(a[1],0,0),pr(a[1]+12,0,0),pr(a[1]+12,44,0),pr(a[1],44,0)])+'"/>';
+  });
+  return h;
+ },
+ post:function(S,pr){return ''}
+}
+];
 
 /* ---------- stato ---------- */
 var idx=0,cur=LEVELS[0],S=null,sel=null,drag=null,ghost=null,hintTimer=null,toastTimer=null;
