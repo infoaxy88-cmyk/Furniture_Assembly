@@ -287,6 +287,7 @@ function drawPart(k,pr,x,y,z,holes){
     return s;
   }
   s=p.hollow?drawer(pr,x,y,z,p.w,p.d,p.h):box(pr,x,y,z,p.w,p.d,p.h,p.tone,true);
+  if(p.rungs)p.rungs.forEach(function(r){s+=box(pr,x+p.w,y+3,z+r,3,p.d-6,5,'wood')});
   if(holes&&p.holes)p.holes.forEach(function(q){
     if(q.face==='x')s+=dot(pr,'x',x+p.w,y+q.u,z+q.v,4.2);
     else if(q.face==='y')s+=dot(pr,'y',y+p.d,x+q.u,z+q.v,4.2);
@@ -635,7 +636,7 @@ var LEVELS=[
         Q:PB('Traversa corta',90,8,16,'wood',[{face:'y',u:14,v:8},{face:'y',u:76,v:8}]),
         L:PB('Pianale',122,64,4,'wood'),N:PB('Pianale corto',100,64,4,'wood'),
         W:PB('Barriera',122,4,24,'wood'),
-        S:PB('Scaletta',6,40,152,'wood',[{face:'x',u:20,v:55},{face:'x',u:20,v:125}]),
+        S:(function(o){o.rungs=[14,32,75,93,108,140];return o})(PB('Scaletta',6,40,152,'wood',[{face:'x',u:20,v:55},{face:'x',u:20,v:125}])),
         C:PS('Vite',14),F:PS('Vite lunga',26)},
  box:{B:4,A:1,R:4,Q:1,L:2,N:1,W:1,S:1,C:9,F:3},
  steps:[
