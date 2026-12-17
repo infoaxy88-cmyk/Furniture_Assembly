@@ -279,6 +279,7 @@ function drawPart(k,pr,x,y,z,holes){
   var p=cur.parts[k],s='';
   if(p.kind==='screw'){
     var c=pr(x,y,z),px=c[0],py=c[1],L=p.len;
+    if(p.nail)return cyl(px,py,1.7,L,'metal-t','metal-l')+cyl(px,py-L,4.2,1.8,'metal-t','metal-l');
     s+=cyl(px,py,3.2,L,'metal-t','metal-l');
     for(var i=5;i<L;i+=5){s+='<path class="thread" d="M'+(px-3.6)+' '+(py-i+1.5)+'L'+(px+3.6)+' '+(py-i-1.5)+'"/>'}
     s+=cyl(px,py-L,7,3,'metal-t','metal-l');
@@ -756,6 +757,49 @@ var LEVELS=[
 }
 ];
 
+/* ---------- pannello posteriore: ruota, chiodi, rimetti in piedi ---------- */
+function addBackPanel(L){
+  var D=L.parts.D;
+  if(!D||D.name!=='Pannello posteriore')return;
+  var kD=-1;L.steps.forEach(function(st,i){if(st.part==='D')kD=i});
+  if(kD<0)return;
+  var nk=['Y','U','V','T','Q','H','J','X','Z'].filter(function(k){return !L.parts[k]})[0];
+  L.parts[nk]=PS('Chiodo',12);L.parts[nk].nail=true;L.box[nk]=4;
+  var st0=L.steps.slice(),out=[];
+  st0.forEach(function(st,i){
+    if(i===kD){
+      out.push({turn:'down',label:'Ruota il mobile',text:'Appoggia il mobile a faccia in giù, per lavorare sul retro. Premi il pulsante.'});
+      st=Object.assign({},st,{text:'Appoggia il pannello posteriore sul retro del mobile.'});
+      out.push(st);
+      out.push({part:nk,text:'Infila un chiodo in ognuno dei 4 angoli del pannello, così resta sospeso al retro del mobile. Battili toccandoli 2 volte.'});
+      out.push({turn:'up',label:'Rimetti in piedi il mobile',text:'Ora puoi rimettere il mobile in piedi. Premi il pulsante.'});
+    }else out.push(st);
+  });
+  L.steps=out;L.par+=40;
+  var orig=L.slots;
+  L.slots=function(pr){
+    var s=orig(pr),Wx=0,Hz=0,Dd=0,bk=null;
+    s.forEach(function(q){
+      var p=L.parts[q.part];
+      if(q.step>kD)q.step+=3;else if(q.step===kD&&q.part==='D'){q.step=kD+1;bk=q}
+      if(p.kind==='box'){Wx=Math.max(Wx,q.g.x+p.w);Hz=Math.max(Hz,q.g.z+p.h);Dd=Math.max(Dd,q.g.y+p.d)}
+    });
+    var sc=pr.sc||1,b=mkpr(0,0,sc),xs=[],ys=[];
+    [-14,Wx+14].forEach(function(x){[-14,Hz+14].forEach(function(y){[0,Dd].forEach(function(z){var c=b(x,y,z);xs.push(c[0]);ys.push(c[1])})})});
+    var ox=240-(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,oy=190-(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2;
+    var prL=mkpr(ox,oy,sc);L.ly={pr:prL,W:Wx,H:Hz,D:Dd};
+    bk.isbk=true;bk.ucx=bk.cx;bk.ucy=bk.cy;
+    var cc=prL(bk.g.x+D.w/2,bk.g.z+D.h/2,Dd-bk.g.y-D.d/2);bk.lcx=cc[0];bk.lcy=cc[1];
+    var top=Dd-bk.g.y,ins=7;
+    [[ins,ins],[D.w-ins,ins],[ins,D.h-ins],[D.w-ins,D.h-ins]].forEach(function(a,i){
+      var u=bk.g.x+a[0],v=bk.g.z+a[1],c=prL(u,v,top);
+      s.push({id:'nail'+i,part:nk,step:kD+2,z:20+i,nail:true,g:{face:'z',f:top,u:u,v:v},cx:c[0],cy:c[1],r:12,tr:11,req:[bk.id],tn:2});
+    });
+    return s;
+  };
+}
+LEVELS.forEach(addBackPanel);
+
 /* ---------- sotto-montaggio del cassetto ---------- */
 function makeDrawerSub(sp){
   var w=sp.w,d=sp.d,h=sp.h,t=3,hh=h-3,sd=d-2*t,mid=3+hh/2;
@@ -837,6 +881,7 @@ function zz(z,h){return (S.flipped&&cur.H)?cur.H-z-(h||0):z}
 
 function drawSlot(s,pr){
   var p=cur.parts[s.part],g=s.g,h='';
+  if(s.nail&&!S.lying)return '';
   var active=S.hint&&s.step===S.step&&enabled(s)&&!s.filled;
   if(p.kind==='box'){
     var z0=zz(g.z,p.h);
@@ -848,20 +893,48 @@ function drawSlot(s,pr){
   if(s.filled){
     var done=s.t>=s.tn;
     inner+='<g class="'+(S.last===s.id?'fade':'')+'">';
-    inner+='<g class="head" data-head="'+s.id+'" style="transform:rotate('+(s.t*120)+'deg)"><circle class="o metal-t" cx="'+u+'" cy="'+v+'" r="6.5"/><path class="slotl" d="M'+(u-4)+' '+v+'L'+(u+4)+' '+v+'M'+u+' '+(v-4)+'L'+u+' '+(v+4)+'"/></g>';
+    inner+='<g class="head" data-head="'+s.id+'" style="transform:rotate('+(s.t*120)+'deg)"><circle class="o metal-t" cx="'+u+'" cy="'+v+'" r="'+(p.nail?4:6.5)+'"/>'+(p.nail?'':'<path class="slotl" d="M'+(u-4)+' '+v+'L'+(u+4)+' '+v+'M'+u+' '+(v-4)+'L'+u+' '+(v+4)+'"/>')+'</g>';
     if(!done){
-      inner+='<circle class="track" cx="'+u+'" cy="'+v+'" r="11"/>';
-      inner+='<circle class="ring" data-ring="'+s.id+'" cx="'+u+'" cy="'+v+'" r="11" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100*(1-s.t/s.tn))+'"/>';
+      inner+='<circle class="track" cx="'+u+'" cy="'+v+'" r="'+(p.nail?8:11)+'"/>';
+      inner+='<circle class="ring" data-ring="'+s.id+'" cx="'+u+'" cy="'+v+'" r="'+(p.nail?8:11)+'" pathLength="100" stroke-dasharray="100" stroke-dashoffset="'+(100*(1-s.t/s.tn))+'"/>';
       inner+='<circle class="tapzone" data-tap="'+s.id+'" cx="'+u+'" cy="'+v+'" r="'+(s.tr||16)+'"/>';
     }
     inner+='</g>';
   }else if(enabled(s)){
-    inner+='<circle class="holedot" cx="'+u+'" cy="'+v+'" r="3.8"/>';
+    inner+='<circle class="holedot" cx="'+u+'" cy="'+v+'" r="'+(p.nail?2.6:3.8)+'"/>';
     if(active)inner+='<circle class="ghostslot" cx="'+u+'" cy="'+v+'" r="10"/>';
   }
   return '<g transform="matrix('+faceM(g.face,pr,g.f)+')">'+inner+'</g>';
 }
+
+function renderLying(){
+  var L=cur.ly,pr=L.pr,h='<g id="obj">',items=[];
+  h+='<polygon class="floorfill" points="'+pts([pr(-14,-14,0),pr(L.W+14,-14,0),pr(L.W+14,L.H+14,0),pr(-14,L.H+14,0)])+'"/>';
+  S.slots.forEach(function(s){
+    var p=cur.parts[s.part];if(p.kind!=='box')return;var g=s.g;
+    if(s.filled)items.push({x0:g.x,x1:g.x+p.w,y0:g.z,y1:g.z+p.h,z0:L.D-g.y-p.d,z1:L.D-g.y,tone:p.tone,id:s.id});
+    else if(s.isbk&&S.hint&&s.step===S.step)h+=outline(pr,g.x,g.z,L.D-g.y-p.d,p.w,p.h,p.d);
+  });
+  var n=items.length,ed=items.map(function(){return[]}),indeg=items.map(function(){return 0});
+  function behind(a,b){return a.x1<=b.x0||a.y1<=b.y0||a.z1<=b.z0}
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(i!==j&&behind(items[i],items[j])&&!behind(items[j],items[i])){ed[i].push(j);indeg[j]++}
+  var done=[],order=[];
+  while(order.length<n){
+    var pick=-1;
+    for(i=0;i<n;i++)if(!done[i]&&indeg[i]===0){pick=i;break}
+    if(pick<0)for(i=0;i<n;i++)if(!done[i]){pick=i;break}
+    done[pick]=true;order.push(pick);ed[pick].forEach(function(j){indeg[j]--});
+  }
+  order.forEach(function(i){
+    var t=items[i];
+    h+='<g class="'+(S.last===t.id?'pop':'')+'">'+box(pr,t.x0,t.y0,t.z0,t.x1-t.x0,t.y1-t.y0,t.z1-t.z0,t.tone,true)+'</g>';
+  });
+  S.slots.forEach(function(s){if(s.nail)h+=drawSlot(s,pr)});
+  scene.innerHTML=h+'</g>';
+}
+
 function renderStage(){
+  if(S.lying&&cur.ly){renderLying();return}
   var pr=cur.pr,h='<g id="obj">'+cur.pre(S,pr);
   S.slots.slice().sort(function(a,b){return a.z-b.z}).forEach(function(s){h+=drawSlot(s,pr)});
   h+=cur.post(S,pr)+'</g>';
@@ -884,9 +957,9 @@ function renderManual(){
     need='<div class="need"><div class="needicon">'+FLIPSVG+'</div><div class="needtxt"><span class="nm">'+st.label+'</span></div></div>';
   }
   var dots=steps.map(function(_,j){return '<li class="'+(j<S.step?'done':j===S.step&&!S.done?'now':'')+'">'+(j<S.step?'✓':(j+1))+'</li>'}).join('');
-  var canFlip=!!st.flip&&S.step===i&&!S.done&&!S.busy&&S.started;
+  var canFlip=!!(st.flip||st.turn)&&S.step===i&&!S.done&&!S.busy&&S.started;
   var needSub=!!st.sub&&!S.subDone[i]&&!S.done&&S.started;
-  var btns=(needSub?'<button class="btn" id="subbtn">Assembla il cassetto</button>':'')+(st.flip?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
+  var btns=(needSub?'<button class="btn" id="subbtn">Assembla il cassetto</button>':'')+((st.flip||st.turn)?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
            '<button class="btn ghost" id="hint"'+(S.done||!S.started?' disabled':'')+'>Suggerimento −30</button>';
   manual.innerHTML='<div class="mtop"><span>'+cur.art+' · '+cur.name+'</span><span>Pagina '+(i+1)+'/'+total+'</span></div>'+
     '<div class="mmain"><div class="stepnum">'+(i+1)+'</div>'+need+'</div>'+
@@ -973,7 +1046,7 @@ function stepDone(i){
 }
 function afterAction(){
   var st=cur.steps[S.step];
-  if(st&&!st.flip&&stepDone(S.step)){
+  if(st&&!st.flip&&!st.turn&&stepDone(S.step)){
     S.step++;S.hint=false;
     if(S.step<cur.steps.length){
       toast('Passaggio completato','good');
@@ -997,7 +1070,7 @@ function drop(k,p){
   if(p.x<0||p.x>W||p.y<0||p.y>H)return;
   var cs=cur.steps[S.step];
   if(cs&&cs.sub&&!S.subDone[S.step]){openSub();return}
-  var c=S.slots.filter(function(s){return !s.filled&&dist(p,s)<=s.r});
+  var c=S.slots.filter(function(s){return !s.filled&&dist(p,s)<=s.r&&(S.lying?(s.nail||s.isbk):!s.nail)});
   if(!c.length)return;
   c.sort(function(a,b){return dist(p,a)-dist(p,b)});
   var ok=c.filter(function(s){return s.step===S.step&&enabled(s)&&s.part===k})[0];
@@ -1027,7 +1100,8 @@ function hint(){
 }
 function flip(){
   var st=cur.steps[S.step];
-  if(!st||!st.flip||S.done||S.busy||!S.started)return;
+  if(!st||!(st.flip||st.turn)||S.done||S.busy||!S.started)return;
+  if(st.turn){turn(st);return}
   S.busy=true;S.step++;S.score+=50;
   floater(240,200,'+50');setScore();renderManual();
   var obj=$('#obj');
@@ -1038,6 +1112,29 @@ function flip(){
     S.flipped=true;renderStage();
     setTimeout(function(){S.busy=false;finish()},150);
   },830);
+}
+function turn(st){
+  S.busy=true;S.step++;S.score+=50;
+  floater(240,200,'+50');setScore();renderManual();
+  var obj=$('#obj');
+  obj.style.transformOrigin='240px 195px';
+  obj.style.transition='transform .4s ease-in,opacity .4s ease-in';
+  obj.style.transform='scale(.8) rotate(-12deg)';obj.style.opacity='0';
+  setTimeout(function(){
+    S.lying=st.turn==='down';
+    S.slots.forEach(function(s){if(s.isbk){s.cx=S.lying?s.lcx:s.ucx;s.cy=S.lying?s.lcy:s.ucy}});
+    renderStage();
+    var o=$('#obj');
+    o.style.opacity='0';o.style.transform='scale(.8) rotate(12deg)';o.style.transformOrigin='240px 195px';
+    void o.getBoundingClientRect();
+    o.style.transition='transform .45s cubic-bezier(.2,.8,.3,1),opacity .35s';
+    o.style.transform='none';o.style.opacity='1';
+    setTimeout(function(){
+      S.busy=false;
+      if(S.step>=cur.steps.length){finish();return}
+      render();
+    },480);
+  },420);
 }
 function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function finish(){

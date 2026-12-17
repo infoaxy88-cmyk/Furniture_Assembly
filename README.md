@@ -31,6 +31,8 @@ Nei livelli 6 e 8 i cassetti sono cavi e vanno montati: allo step del cassetto s
 
 A ogni inizio livello i pezzi della scatola vengono rimescolati con un'animazione e le lettere cambiano a caso: il manuale usa sempre le stesse lettere della scatola in quel momento, quindi bisogna riconoscere il pezzo dal disegno e dal nome, oltre che dal codice.
 
+Quando c'è un pannello posteriore (libreria, comodino, scaffale, scrivania, cassettiera, armadio) il montaggio ha tre passaggi in più: ruotare il mobile a faccia in giù, infilare 4 chiodi negli angoli del pannello e rimettere il mobile in piedi.
+
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
