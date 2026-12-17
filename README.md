@@ -44,6 +44,10 @@ Il gioco è una PWA: aperto da un indirizzo https (per esempio GitHub Pages) si 
 
 La colonna sonora smooth jazz (piano elettrico, contrabbasso, spazzole e una melodia che improvvisa sull'armonia) è composta e sintetizzata dal gioco stesso con Web Audio: non ci sono file audio, quindi nessun diritto da gestire e funziona offline. Parte al primo tocco e si silenzia con il pulsante ♪ in alto; la scelta viene ricordata.
 
+## Finnish mode
+
+Completato l'ultimo livello si sblocca la Finnish mode, con una bandierina finlandese in alto. Se la attivi, la musica passa dallo smooth jazz a Ievan polkka (melodia tradizionale finlandese, arrangiata e sintetizzata dal gioco) e compare un pulsante a fumetto "?@#!" che, premuto, dice "Perkele!". Il grido usa una voce finlandese del dispositivo se ce n'è una, altrimenti una voce sintetizzata dal gioco.
+
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
