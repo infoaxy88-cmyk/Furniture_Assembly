@@ -59,6 +59,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 .lv .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 .78rem var(--display)}
 .lv .st{color:var(--warn);letter-spacing:1px;font-size:.8rem}
 .lv[aria-current="true"]{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.lv:disabled{opacity:.5;cursor:not-allowed}
+.lv .lk{flex:none;color:var(--ink-2)}
 .stats{display:flex;gap:22px}
 .stat .lbl{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
 .stat b{display:block;font:800 1.7rem/1.1 var(--display);font-variant-numeric:tabular-nums}
@@ -701,10 +703,12 @@ function renderTray(){
   });
   chipsEl.innerHTML=h;
 }
+var LOCK='<svg class="lk" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M3 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+function unlocked(i){return i===0||!!best[LEVELS[i-1].id]}
 function renderLevels(){
   $('#levels').innerHTML=LEVELS.map(function(l,i){
-    var b=best[l.id];
-    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"><span class="n">'+l.id+'</span>'+l.short+(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':'')+'</button>';
+    var b=best[l.id],open=unlocked(i);
+    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Completa il livello precedente per sbloccarlo"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':''):LOCK)+'</button>';
   }).join('');
 }
 function setScore(){$('#score').textContent=S.score}

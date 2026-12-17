@@ -14,6 +14,8 @@ Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isomet
 
 ## Livelli
 
+Si sblocca un livello alla volta: il successivo si apre completando quello in corso. Il progresso e i record restano salvati nel browser.
+
 1. Sgabello Pino
 2. Libreria Pico
 3. Tavolo Brio
