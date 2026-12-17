@@ -1,0 +1,26 @@
+# Furniture Assembly
+
+Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isometrica.
+
+**Gioca online:** https://infoaxy88-cmyk.github.io/furniture_assembly/
+
+## Come si gioca
+
+- Il manuale mostra il pezzo da usare: codice, forma e quantità.
+- Trascina il pezzo dalla scatola sul mobile (su touch: tocca il pezzo, poi il punto).
+- Le viti a stella vanno nei fori marroni: toccale per stringerle.
+- Ogni pezzo giusto vale 100 punti, gli errori ne tolgono. Contano anche la serie senza errori e il tempo.
+- Alla fine avanzerà qualche pezzo. È normale.
+
+## Livelli
+
+1. Sgabello Pino
+2. Libreria Pico
+3. Tavolo Brio
+4. Comodino Nox
+5. Scaffale Kube
+
+## Sviluppo
+
+È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
+I font arrivano da Google Fonts; senza connessione il gioco usa i font di sistema.
