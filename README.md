@@ -2,7 +2,7 @@
 
 Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isometrica.
 
-**Gioca online:** https://infoaxy88-cmyk.github.io/furniture_assembly/
+**Gioca online:** https://infoaxy88-cmyk.github.io/Furniture_Assembly/
 
 ## Come si gioca
 
