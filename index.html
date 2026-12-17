@@ -801,11 +801,14 @@ var best={};
 try{best=JSON.parse(localStorage.getItem('montaggio-best')||'{}')}catch(e){best={}}
 function saveBest(){try{localStorage.setItem('montaggio-best',JSON.stringify(best))}catch(e){}}
 
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function lab(k){return S&&S.lab&&S.lab[k]||k}
 function makeState(level,started){
+  var keys=Object.keys(level.parts),ls=shuf(keys),lb={};keys.forEach(function(k,i){lb[k]=ls[i]});
   var sl=level.slots(level.pr).map(function(s){s.filled=false;s.t=0;s.r*=(level.sc||1);return s});
   var by={};sl.forEach(function(s){by[s.id]=s});
   return {step:0,score:0,errors:0,streak:0,done:false,busy:false,flipped:false,hint:false,last:null,
-     slots:sl,by:by,inv:Object.assign({},level.box),started:started,t0:performance.now(),elapsed:0,subDone:{}};
+     slots:sl,by:by,inv:Object.assign({},level.box),started:started,t0:performance.now(),elapsed:0,subDone:{},lab:lb,ord:shuf(keys),shuffling:false};
 }
 function load(i,intro){
   idx=i;cur=LEVELS[i];cur.pr=mkpr(cur.ox,cur.oy,cur.sc);
@@ -814,6 +817,7 @@ function load(i,intro){
   $('#result').hidden=true;$('#intro').hidden=!intro;
   $('#time').textContent='0:00';
   renderLevels();render();
+  if(!intro)startShuffle();
 }
 
 /* ---------- disegno ---------- */
@@ -875,7 +879,7 @@ function renderManual(){
     var rem=S.slots.filter(function(s){return s.step===i&&!s.filled}).length;
     var tight=S.slots.filter(function(s){return s.step===i&&s.tn&&s.filled&&s.t<s.tn}).length;
     var qty=rem>0?'× '+rem:(tight>0?'da stringere: '+tight:'fatto');
-    need='<div class="need"><div class="needicon">'+icon(st.part,sc)+'</div><div class="needtxt"><span class="code">'+st.part+'</span><span class="nm">'+p.name+'</span><span class="qty">'+qty+'</span></div></div>';
+    need='<div class="need"><div class="needicon">'+icon(st.part,sc)+'</div><div class="needtxt"><span class="code">'+lab(st.part)+'</span><span class="nm">'+p.name+'</span><span class="qty">'+qty+'</span></div></div>';
   }else{
     need='<div class="need"><div class="needicon">'+FLIPSVG+'</div><div class="needtxt"><span class="nm">'+st.label+'</span></div></div>';
   }
@@ -890,13 +894,50 @@ function renderManual(){
 }
 
 function renderTray(){
+  if(S.shuffling)return;
   var h='';
-  Object.keys(cur.parts).forEach(function(k){
+  S.ord.forEach(function(k){
     var n=S.inv[k];
-    h+='<div class="chip" role="button" tabindex="0" data-k="'+k+'" data-empty="'+(n<=0)+'" aria-pressed="'+(sel===k)+'" title="'+k+' · '+cur.parts[k].name+'">'+
-       icon(k,trayScale(k))+'<span class="code">'+k+'</span><span class="cnt">×'+n+'</span></div>';
+    h+='<div class="chip" role="button" tabindex="0" data-k="'+k+'" data-empty="'+(n<=0)+'" aria-pressed="'+(sel===k)+'" title="'+lab(k)+' · '+cur.parts[k].name+'">'+
+       icon(k,trayScale(k))+'<span class="code">'+lab(k)+'</span><span class="cnt">×'+n+'</span></div>';
   });
   chipsEl.innerHTML=h;
+}
+function startShuffle(){
+  var st=S,el=chipsEl,keys=Object.keys(cur.parts);
+  if(!el||!el.children.length)return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce)return;
+  st.shuffling=true;
+  var chips={};Array.prototype.forEach.call(el.children,function(c){chips[c.dataset.k]=c});
+  var rounds=5,i=0;
+  function place(order,letters){
+    var first={};keys.forEach(function(k){first[k]=chips[k].getBoundingClientRect()});
+    order.forEach(function(k){el.appendChild(chips[k]);chips[k].querySelector('.code').textContent=letters[k]});
+    keys.forEach(function(k){
+      var c=chips[k],r=c.getBoundingClientRect();
+      c.style.transition='none';c.style.transform='translate('+(first[k].left-r.left)+'px,'+(first[k].top-r.top)+'px)';
+    });
+    void el.offsetWidth;
+    keys.forEach(function(k){var c=chips[k];c.style.transition='transform .34s cubic-bezier(.3,.7,.3,1)';c.style.transform=''});
+  }
+  function round(){
+    if(S!==st||chipsEl!==el){st.shuffling=false;return}
+    i++;
+    if(i<rounds){
+      var ls=shuf(keys),lt={};keys.forEach(function(k,j){lt[k]=ls[j]});
+      place(shuf(keys),lt);
+      setTimeout(round,380);
+    }else{
+      place(st.ord,st.lab);
+      setTimeout(function(){
+        st.shuffling=false;
+        if(S===st){keys.forEach(function(k){chips[k].style.transition='';chips[k].style.transform=''});renderTray();if(st.started&&!st.sub)st.t0=performance.now()}
+      },400);
+    }
+  }
+  place(keys,st.lab);
+  setTimeout(round,250);
 }
 var LOCK='<svg class="lk" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M3 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 function unlocked(i){return i===0||!!best[LEVELS[i-1].id]}
@@ -1005,7 +1046,7 @@ function finish(){
   var bonus=Math.max(0,Math.round(cur.par-S.elapsed))*4;
   var total=S.score+bonus;
   var left=0,leftList=[];
-  Object.keys(S.inv).forEach(function(k){left+=S.inv[k];for(var j=0;j<S.inv[k];j++)leftList.push(k)});
+  Object.keys(S.inv).forEach(function(k){left+=S.inv[k];for(var j=0;j<S.inv[k];j++)leftList.push(lab(k))});
   var st=S.errors===0?3:S.errors<=2?2:1;
   var prev=best[cur.id],newRec=!prev||total>prev.score;
   if(!prev){best[cur.id]={score:total,stars:st}}
@@ -1068,7 +1109,7 @@ function openSub(){
   var sub=makeDrawerSub(st.sub);sub.pr=mkpr(sub.ox,sub.oy,sub.sc);
   cur=sub;S=makeState(sub,true);S.sub=true;
   setUI(UI1);$('#subov').hidden=false;
-  render();
+  render();startShuffle();
 }
 function finishSub(){
   S.done=true;render();toast('Cassetto montato','good');
@@ -1085,7 +1126,7 @@ function onUp(e){endDrag(e,false)}
 function onCancel(e){endDrag(e,true)}
 function chipsDown(e){
   var c=e.target.closest('.chip');
-  if(!c||!S||S.done||S.busy||!S.started||c.dataset.empty==='true')return;
+  if(!c||!S||S.done||S.busy||S.shuffling||!S.started||c.dataset.empty==='true')return;
   if(e.pointerType==='mouse'&&e.button!==0)return;
   e.preventDefault();
   var k=c.dataset.k,sc=svg.getBoundingClientRect().width/W*(cur.sc||1);
@@ -1099,7 +1140,7 @@ function chipsDown(e){
 }
 function chipsKey(e){
   if(e.key!=='Enter'&&e.key!==' ')return;
-  var c=e.target.closest('.chip');if(!c)return;
+  var c=e.target.closest('.chip');if(!c||S.shuffling)return;
   e.preventDefault();sel=(sel===c.dataset.k)?null:c.dataset.k;renderTray();
 }
 function svgClick(e){
@@ -1126,7 +1167,7 @@ $('#levels').addEventListener('click',function(e){
   load(+b.dataset.i,false);
 });
 $('#startbtn').addEventListener('click',function(){
-  $('#intro').hidden=true;S.started=true;S.t0=performance.now();renderManual();
+  $('#intro').hidden=true;S.started=true;S.t0=performance.now();renderManual();startShuffle();
 });
 $('#result').addEventListener('click',function(e){
   if(e.target.closest('#again'))load(idx,false);

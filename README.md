@@ -29,6 +29,8 @@ Si sblocca un livello alla volta: il successivo si apre completando quello in co
 
 Nei livelli 6 e 8 i cassetti sono cavi e vanno montati: allo step del cassetto si apre un riquadro di sotto-montaggio (fondo, retro, due fianchi, frontale, viti a stella) da completare prima di proseguire.
 
+A ogni inizio livello i pezzi della scatola vengono rimescolati con un'animazione e le lettere cambiano a caso: il manuale usa sempre le stesse lettere della scatola in quel momento, quindi bisogna riconoscere il pezzo dal disegno e dal nome, oltre che dal codice.
+
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
