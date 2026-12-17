@@ -23,4 +23,4 @@ Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isomet
 ## Sviluppo
 
 È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
-I font arrivano da Google Fonts; senza connessione il gioco usa i font di sistema.
+I font (Bricolage Grotesque e Inter, licenza OFL) sono inclusi nella cartella `fonts/`: il gioco funziona anche offline.
