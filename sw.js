@@ -1,6 +1,6 @@
 /* Service worker: il gioco funziona offline dopo la prima visita. */
-var CACHE='furniture-assembly-v1';
-var FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png',
+var CACHE='furniture-assembly-v2';
+var FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','audio/perkele.mp3',
   'fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/inter-latin-wght-normal.woff2'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}));

@@ -46,7 +46,7 @@ La colonna sonora smooth jazz (piano elettrico, contrabbasso, spazzole e una mel
 
 ## Finnish mode
 
-Completato l'ultimo livello si sblocca la Finnish mode, con una bandierina finlandese in alto. Se la attivi, la musica passa dallo smooth jazz a Ievan polkka (melodia tradizionale finlandese, arrangiata e sintetizzata dal gioco) e compare un pulsante a fumetto "?@#!" che, premuto, dice "Perkele!". Il grido usa una voce finlandese del dispositivo se ce n'è una, altrimenti una voce sintetizzata dal gioco.
+Completato l'ultimo livello si sblocca la Finnish mode, con una bandierina finlandese in alto. Se la attivi, la musica passa dallo smooth jazz a Ievan polkka (melodia tradizionale finlandese, arrangiata e sintetizzata dal gioco) e compare un pulsante a fumetto "?@#!" che, premuto, dice "Perkele!". Il grido è la registrazione in `audio/perkele.mp3`; se il browser non riesce a riprodurla, il gioco ripiega su una voce sintetizzata.
 
 Con la Finnish mode attiva compare in alto una barra rossa dello stress che si riempie in 30 secondi mentre giochi. Nei primi due terzi non succede nulla; nell'ultimo terzo la vista del mobile si sfuoca sempre di più e appare la scritta `if stressed press "?@#!"`. Premendo il fumetto la barra si azzera e la vista torna nitida.
 

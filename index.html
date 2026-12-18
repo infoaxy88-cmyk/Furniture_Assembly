@@ -1474,14 +1474,18 @@ var Music=(function(){
     src.start(t);src.stop(t+1.05);
     return 1.05;
   }
+  var pkAudio=null;
   function perkele(){
     try{
-      var sy=window.speechSynthesis;
-      if(sy&&window.SpeechSynthesisUtterance){
-        var vs=sy.getVoices()||[],v=vs.filter(function(x){return /^fi/i.test(x.lang)})[0];
-        if(v){var u=new SpeechSynthesisUtterance('Perkele!');u.voice=v;u.lang=v.lang;u.rate=.85;u.pitch=.6;u.volume=1;sy.cancel();sy.speak(u);return}
-      }
+      if(!pkAudio){pkAudio=new Audio('audio/perkele.mp3');pkAudio.preload='auto'}
+      pkAudio.currentTime=0;
+      var pr=pkAudio.play();
+      if(pr&&pr.catch)pr.catch(perkeleFallback);
+      return;
     }catch(e){}
+    perkeleFallback();
+  }
+  function perkeleFallback(){
     try{
       if(!ac&&!init())return;
       ac.resume();
