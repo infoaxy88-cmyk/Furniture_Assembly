@@ -1,8 +1,8 @@
 {
   "name": "Förniture Åssembly",
   "short_name": "Furniture",
-  "description": "Gioco di montaggio di mobili in kit: segui il manuale, trascina i pezzi, avvita e guadagna punti.",
-  "lang": "it",
+  "description": "Flat-pack furniture assembly game: follow the manual, drag the pieces, screw them in and earn points.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

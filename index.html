@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Furniture Assembly: gioco di montaggio di mobili in kit. Segui il manuale, trascina i pezzi giusti, avvita nei fori marroni e guadagna punti. Dieci livelli in vista isometrica.">
+<meta name="description" content="Furniture Assembly: a flat-pack furniture assembly game. Follow the manual, drag the right pieces, screw into the brown holes and earn points. Ten levels in isometric view.">
 <meta name="theme-color" content="#ECEDE8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -187,17 +187,17 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 </style>
 
 <div class="app">
-  <div class="stress" id="stress" hidden role="progressbar" aria-label="Livello di stress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="slbl">Stress</span><div class="strack"><i></i></div></div>
+  <div class="stress" id="stress" hidden role="progressbar" aria-label="Stress level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="slbl">Stress</span><div class="strack"><i></i></div></div>
   <header class="top">
-    <div class="brand"><h1>Förniture Åssembly</h1><span class="sub">Istruzioni di montaggio · segui i passaggi</span></div>
-    <nav class="levels" id="levels" aria-label="Livelli"></nav>
+    <div class="brand"><h1>Förniture Åssembly</h1><span class="sub">Assembly instructions · follow the steps</span></div>
+    <nav class="levels" id="levels" aria-label="Levels"></nav>
     <div class="stats">
       <button class="iconbtn" id="finbtn" type="button" aria-pressed="false" aria-label="Finnish mode" hidden><svg width="26" height="17" viewBox="0 0 26 17" aria-hidden="true"><rect x=".5" y=".5" width="25" height="16" fill="#fff" stroke="currentColor" stroke-width="1"/><rect x="7" y=".5" width="5" height="16" fill="#003580"/><rect x=".5" y="6" width="25" height="5" fill="#003580"/></svg></button>
       <button class="iconbtn bub" id="perkele" type="button" aria-label="Perkele!" hidden><svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="M5 3h36a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H21l-8 7v-7H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="23" y="19" text-anchor="middle" class="bt">?@#!</text></svg></button>
-      <button class="iconbtn" id="mute" type="button" aria-pressed="true" aria-label="Musica attiva: tocca per silenziare"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="o" d="M7 15V4l9-2v11" fill="none"/><ellipse class="n" cx="5" cy="15" rx="3" ry="2.2"/><ellipse class="n" cx="14" cy="13" rx="3" ry="2.2"/><path class="x" d="M2 18L18 2" stroke-width="2"/></svg></button>
-      <button class="iconbtn txt" id="install" type="button" hidden>Installa</button>
-      <div class="stat"><span class="lbl">Tempo</span><b id="time">0:00</b></div>
-      <div class="stat"><span class="lbl">Punti</span><b id="score">0</b></div>
+      <button class="iconbtn" id="mute" type="button" aria-pressed="true" aria-label="Music on: tap to mute"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="o" d="M7 15V4l9-2v11" fill="none"/><ellipse class="n" cx="5" cy="15" rx="3" ry="2.2"/><ellipse class="n" cx="14" cy="13" rx="3" ry="2.2"/><path class="x" d="M2 18L18 2" stroke-width="2"/></svg></button>
+      <button class="iconbtn txt" id="install" type="button" hidden>Install</button>
+      <div class="stat"><span class="lbl">Time</span><b id="time">0:00</b></div>
+      <div class="stat"><span class="lbl">Points</span><b id="score">0</b></div>
     </div>
   </header>
 
@@ -205,44 +205,44 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
     <section class="manual" id="manual" aria-live="polite"></section>
     <section class="stage-wrap" id="stagewrap">
         <div class="stressmsg" id="stressmsg" hidden aria-live="polite"><span>if stressed press "?@#!"</span></div>
-      <svg id="stage" viewBox="0 0 480 380" role="img" aria-label="Il mobile in costruzione"><g id="scene"></g><g id="fx"></g></svg>
+      <svg id="stage" viewBox="0 0 480 380" role="img" aria-label="The furniture being assembled"><g id="scene"></g><g id="fx"></g></svg>
       <div class="toast" id="toast" role="status"></div>
     </section>
   </main>
 
-  <section class="tray" aria-label="La scatola dei pezzi">
-    <h2>La scatola · trascina il pezzo sul mobile, o toccalo e poi tocca il punto</h2>
+  <section class="tray" aria-label="The box of parts">
+    <h2>The box · drag a piece onto the furniture, or tap it and then tap the spot</h2>
     <div class="chips" id="chips"></div>
   </section>
 </div>
 
 <div class="overlay" id="intro" hidden>
   <div class="card" role="dialog" aria-labelledby="introt">
-    <h2 id="introt">Prima di cominciare</h2>
+    <h2 id="introt">Before you start</h2>
     <ul class="rules">
-      <li>Il manuale mostra il pezzo da usare: codice, forma e quantità.</li>
-      <li>Trascina il pezzo dalla scatola sul mobile. Su touch puoi anche toccare il pezzo e poi il punto.</li>
-      <li>Le viti vanno nei fori marroni. Toccale finché l'anello si chiude per stringerle.</li>
-      <li>Ogni pezzo giusto vale 100 punti, ogni errore ne toglie. Contano anche la serie senza errori e il tempo.</li>
-      <li>Alla fine avanzerà qualche pezzo. È normale.</li>
+      <li>The manual shows the piece to use: code, shape and quantity.</li>
+      <li>Drag the piece from the box onto the furniture. On touch screens you can also tap the piece and then the spot.</li>
+      <li>Screws go in the brown holes. Tap them until the ring closes to tighten them.</li>
+      <li>Every correct piece is worth 100 points, every mistake takes some away. A streak without mistakes and your time count too.</li>
+      <li>Some pieces will be left over at the end. That is normal.</li>
     </ul>
-    <div class="crow"><button class="btn" id="startbtn">Inizia il montaggio</button></div>
+    <div class="crow"><button class="btn" id="startbtn">Start assembling</button></div>
   </div>
 </div>
 <div class="overlay" id="result" hidden></div>
 <div class="overlay" id="subov" hidden>
   <div class="subcard" role="dialog" aria-labelledby="subt">
-    <div class="subhead"><h2 id="subt">Sotto-montaggio · il cassetto</h2><span class="pts">Punti<b id="subscore">0</b></span></div>
-    <p class="subnote">Assembla un cassetto prima di montarlo nel mobile. Gli altri seguono lo stesso schema.</p>
+    <div class="subhead"><h2 id="subt">Sub-assembly · the drawer</h2><span class="pts">Points<b id="subscore">0</b></span></div>
+    <p class="subnote">Assemble one drawer before fitting it in the furniture. The others follow the same pattern.</p>
     <div class="board">
       <section class="manual" id="manual2" aria-live="polite"></section>
       <section class="stage-wrap" id="stagewrap2">
-        <svg id="stage2" viewBox="0 0 480 380" role="img" aria-label="Il cassetto in costruzione"><g id="scene2"></g><g id="fx2"></g></svg>
+        <svg id="stage2" viewBox="0 0 480 380" role="img" aria-label="The drawer being assembled"><g id="scene2"></g><g id="fx2"></g></svg>
         <div class="toast" id="toast2" role="status"></div>
       </section>
     </div>
-    <section class="tray" aria-label="I pezzi del cassetto">
-      <h2>I pezzi del cassetto</h2>
+    <section class="tray" aria-label="The drawer parts">
+      <h2>The drawer parts</h2>
       <div class="chips" id="chips2"></div>
     </section>
   </div>
@@ -255,7 +255,7 @@ var W=480,H=380,K=.866,NS='http://www.w3.org/2000/svg';
 function $(s){return document.querySelector(s)}
 var svg=$('#stage'),scene=$('#scene'),fx=$('#fx'),wrap=$('#stagewrap'),manual=$('#manual'),chipsEl=$('#chips'),toastEl=$('#toast'),scoreEl=$('#score');
 
-/* ---------- proiezione isometrica: x va a destra in basso, y a sinistra in basso, z in alto ---------- */
+/* ---------- isometric projection: x goes down-right, y down-left, z up ---------- */
 function mkpr(ox,oy,sc){sc=sc||1;var f=function(x,y,z){return [ox+(x-y)*K*sc,oy+((x+y)*.5-z)*sc]};f.sc=sc;return f}
 var pr0=mkpr(0,0);
 function pts(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
@@ -297,7 +297,7 @@ function dot(pr,face,f,u,v,r){
   return '<g transform="matrix('+faceM(face,pr,f)+')"><circle class="holedot" cx="'+u+'" cy="'+v+'" r="'+r+'"/></g>';
 }
 
-/* ---------- libreria di pezzi ---------- */
+/* ---------- parts library ---------- */
 function PB(name,w,d,h,tone,holes,hollow){return{name:name,kind:'box',w:w,d:d,h:h,tone:tone,holes:holes,hollow:hollow}}
 function PS(name,len){return{name:name,kind:'screw',len:len}}
 function bb(k){
@@ -327,17 +327,17 @@ function drawPart(k,pr,x,y,z,holes){
   return s;
 }
 
-/* ---------- livelli ---------- */
+/* ---------- levels ---------- */
 var LEG=[[22,22],[128,22],[22,78],[128,78]];
 var LEG4=[[20,20],[180,20],[20,80],[180,80]];
 var LEVELS=[
-{id:1,name:'Sgabello Pino',short:'Sgabello',art:'ART. 101',par:80,ox:218,oy:200,H:134,
- parts:{B:PB('Gamba lunga',20,20,120,'wood',[{face:'x',u:10,v:16}]),E:PB('Gamba corta',20,20,84,'wood',[{face:'x',u:10,v:16}]),C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:1,name:'Stool Pino',short:'Stool',art:'ART. 101',par:80,ox:218,oy:200,H:134,
+ parts:{B:PB('Long leg',20,20,120,'wood',[{face:'x',u:10,v:16}]),E:PB('Short leg',20,20,84,'wood',[{face:'x',u:10,v:16}]),C:PS('Screw',14),F:PS('Long screw',26)},
  box:{B:4,E:1,C:4,F:2},
  steps:[
-  {part:'B',text:'Inserisci le 4 gambe nei fori del piano. Il piano è capovolto, così le gambe stanno in piedi.'},
-  {part:'C',text:'Metti una vite in ogni gamba, nel foro marrone vicino al piano. Poi stringila toccandola 3 volte.'},
-  {flip:true,label:'Rigira lo sgabello',text:'Appoggia lo sgabello sulle gambe. Premi il pulsante.'}
+  {part:'B',text:'Insert the 4 legs into the holes in the seat. The seat is upside down, so the legs stand up.'},
+  {part:'C',text:'Put a screw in each leg, in the brown hole near the seat. Then tighten it by tapping it 3 times.'},
+  {flip:true,label:'Flip the stool',text:'Stand the stool on its legs. Press the button.'}
  ],
  slots:function(pr){
   var order=[1,3,2,4],s=[],c;
@@ -361,17 +361,17 @@ var LEVELS=[
  },
  post:function(S,pr){return S.flipped?box(pr,0,0,120,150,100,14,'wood',true):''}
 },
-{id:2,name:'Libreria Pico',short:'Libreria',art:'ART. 202',par:160,ox:172,oy:190,
- parts:{A:PB('Fianco alto',16,32,150,'wood'),G:PB('Fianco basso',16,32,105,'wood'),
-        B:PB('Ripiano largo',168,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:156,v:6}]),
-        E:PB('Ripiano stretto',132,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:120,v:6}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26),D:PB('Pannello posteriore',168,4,150,'hb')},
+{id:2,name:'Bookcase Pico',short:'Bookcase',art:'ART. 202',par:160,ox:172,oy:190,
+ parts:{A:PB('Tall side',16,32,150,'wood'),G:PB('Low side',16,32,105,'wood'),
+        B:PB('Wide shelf',168,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:156,v:6}]),
+        E:PB('Narrow shelf',132,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:120,v:6}]),
+        C:PS('Screw',14),F:PS('Long screw',26),D:PB('Back panel',168,4,150,'hb')},
  box:{A:2,G:1,B:3,E:1,C:6,F:2,D:1},
  steps:[
-  {part:'A',text:'Metti in piedi i due fianchi alti, appoggiati agli angoli del muro: uno a sinistra e uno a destra.'},
-  {part:'B',text:'Appoggia i 3 ripiani tra i fianchi: uno in alto, uno in mezzo, uno in basso.'},
-  {part:'C',text:'Fissa ogni ripiano con una vite per lato, nei fori marroni sul fronte. Stringi ogni vite toccandola 2 volte.'},
-  {part:'D',text:'Appoggia il pannello posteriore dietro ai ripiani.'}
+  {part:'A',text:'Stand the two tall sides against the wall corners: one on the left and one on the right.'},
+  {part:'B',text:'Place the 3 shelves between the sides: one at the top, one in the middle, one at the bottom.'},
+  {part:'C',text:'Fasten each shelf with one screw per side, in the brown holes on the front. Tighten each screw by tapping it 2 times.'},
+  {part:'D',text:'Place the back panel behind the shelves.'}
  ],
  slots:function(pr){
   var s=[],zs=[10,70,138],c;
@@ -400,17 +400,17 @@ var LEVELS=[
  },
  post:function(S,pr){return '<g class="walls" style="opacity:.4">'+box(pr,200,-8,0,12,18,170,'wall')+'</g>'}
 },
-{id:3,name:'Tavolo Brio',short:'Tavolo',art:'ART. 303',par:130,ox:197,oy:166,H:102,
- parts:{B:PB('Gamba',20,20,90,'wood'),E:PB('Gamba corta',20,20,60,'wood'),
-        D:PB('Traversa lunga',140,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:118,v:10}]),
-        G:PB('Traversa corta',100,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:78,v:10}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:3,name:'Table Brio',short:'Table',art:'ART. 303',par:130,ox:197,oy:166,H:102,
+ parts:{B:PB('Leg',20,20,90,'wood'),E:PB('Short leg',20,20,60,'wood'),
+        D:PB('Long rail',140,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:118,v:10}]),
+        G:PB('Short rail',100,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:78,v:10}]),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{B:4,E:1,D:2,G:1,C:4,F:2},
  steps:[
-  {part:'B',text:'Inserisci le 4 gambe nei fori del piano. Il piano è capovolto, così le gambe stanno in piedi.'},
-  {part:'D',text:'Appoggia le due traverse lunghe tra le gambe, una davanti e una dietro, vicino al piano.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone delle traverse. Poi stringila toccandola 2 volte.'},
-  {flip:true,label:'Rigira il tavolo',text:'Appoggia il tavolo sulle gambe. Premi il pulsante.'}
+  {part:'B',text:'Insert the 4 legs into the holes in the seat. The seat is upside down, so the legs stand up.'},
+  {part:'D',text:'Place the two long rails between the legs, one in front and one behind, near the tabletop.'},
+  {part:'C',text:'Put a screw in each brown hole of the rails. Then tighten it by tapping it 2 times.'},
+  {flip:true,label:'Flip the table',text:'Stand the table on its legs. Press the button.'}
  ],
  slots:function(pr){
   var order=[1,4,3,6],s=[],c,all=['leg0','leg1','leg2','leg3'];
@@ -438,22 +438,22 @@ var LEVELS=[
  },
  post:function(S,pr){return S.flipped?box(pr,0,0,90,200,100,12,'wood',true):''}
 },
-{id:4,name:'Comodino Nox',short:'Comodino',art:'ART. 404',par:210,ox:200,oy:215,sc:1.3,
- parts:{A:PB('Fianco alto',14,44,110,'wood'),G:PB('Fianco basso',14,44,70,'wood'),
-        D:PB('Pannello posteriore',92,4,110,'hb'),
-        B:PB('Ripiano',92,40,12,'wood'),E:PB('Ripiano piccolo',70,40,12,'wood'),
-        P:PB('Piano superiore',120,44,12,'wood',[{face:'z',u:7,v:12},{face:'z',u:7,v:32},{face:'z',u:113,v:12},{face:'z',u:113,v:32}]),
-        N:PB('Anta',92,4,40,'wood',[{face:'y',u:8,v:8},{face:'y',u:8,v:32}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:4,name:'Nightstand Nox',short:'Nightstand',art:'ART. 404',par:210,ox:200,oy:215,sc:1.3,
+ parts:{A:PB('Tall side',14,44,110,'wood'),G:PB('Low side',14,44,70,'wood'),
+        D:PB('Back panel',92,4,110,'hb'),
+        B:PB('Shelf',92,40,12,'wood'),E:PB('Small shelf',70,40,12,'wood'),
+        P:PB('Top panel',120,44,12,'wood',[{face:'z',u:7,v:12},{face:'z',u:7,v:32},{face:'z',u:113,v:12},{face:'z',u:113,v:32}]),
+        N:PB('Door',92,4,40,'wood',[{face:'y',u:8,v:8},{face:'y',u:8,v:32}]),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{A:2,G:1,D:1,B:2,E:1,P:1,N:1,C:5,F:3},
  steps:[
-  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra: uno a sinistra e uno a destra.'},
-  {part:'D',text:'Appoggia il pannello posteriore tra i fianchi, sul retro.'},
-  {part:'B',text:'Inserisci i due ripiani: uno in basso e uno a metà altezza.'},
-  {part:'P',text:'Appoggia il piano superiore sopra i fianchi.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Poi stringila toccandola 2 volte.'},
-  {part:'N',text:'Monta l\'anta sul fronte, davanti al vano in basso.'},
-  {part:'F',text:'Fissa l\'anta con le 2 viti lunghe, nei fori marroni sul bordo sinistro. Stringile toccandole 2 volte.'}
+  {part:'A',text:'Stand the two tall sides on the footprints on the floor: one on the left and one on the right.'},
+  {part:'D',text:'Place the back panel between the sides, at the back.'},
+  {part:'B',text:'Insert the two shelves: one at the bottom and one at mid height.'},
+  {part:'P',text:'Place the top panel on top of the sides.'},
+  {part:'C',text:'Put a screw in each brown hole on the top. Then tighten it by tapping it 2 times.'},
+  {part:'N',text:'Mount the door on the front, in front of the lower compartment.'},
+  {part:'F',text:'Fasten the door with the 2 long screws, in the brown holes on the left edge. Tighten them by tapping each 2 times.'}
  ],
  slots:function(pr){
   var s=[],c;
@@ -483,19 +483,19 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:5,name:'Scaffale Kube',short:'Cubi',art:'ART. 505',par:260,ox:184,oy:210,sc:1.4,
- parts:{A:PB('Fianco alto',16,36,112,'wood'),G:PB('Fianco corto',16,36,80,'wood'),
-        B:PB('Ripiano',98,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:86,v:6}]),
-        E:PB('Ripiano corto',70,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:58,v:6}]),
-        V:PB('Divisorio',12,32,38,'wood'),Y:PB('Divisorio alto',12,32,60,'wood'),
-        D:PB('Pannello posteriore',98,4,112,'hb'),C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:5,name:'Shelving Kube',short:'Cubes',art:'ART. 505',par:260,ox:184,oy:210,sc:1.4,
+ parts:{A:PB('Tall side',16,36,112,'wood'),G:PB('Short side',16,36,80,'wood'),
+        B:PB('Shelf',98,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:86,v:6}]),
+        E:PB('Short shelf',70,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:58,v:6}]),
+        V:PB('Divider',12,32,38,'wood'),Y:PB('Tall divider',12,32,60,'wood'),
+        D:PB('Back panel',98,4,112,'hb'),C:PS('Screw',14),F:PS('Long screw',26)},
  box:{A:2,G:1,B:3,E:1,V:2,Y:1,D:1,C:7,F:2},
  steps:[
-  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra.'},
-  {part:'B',text:'Inserisci i 3 ripiani lunghi: uno in basso, uno in mezzo, uno in alto.'},
-  {part:'V',text:'Metti i due divisori al centro: uno nel vano in basso e uno nel vano in alto.'},
-  {part:'C',text:'Fissa ogni ripiano con una vite per lato, nei fori marroni sul fronte. Stringi ogni vite toccandola 2 volte.'},
-  {part:'D',text:'Appoggia il pannello posteriore dietro a tutto.'}
+  {part:'A',text:'Stand the two tall sides on the footprints on the floor.'},
+  {part:'B',text:'Insert the 3 long shelves: one at the bottom, one in the middle, one at the top.'},
+  {part:'V',text:'Place the two dividers in the center: one in the lower compartment and one in the upper compartment.'},
+  {part:'C',text:'Fasten each shelf with one screw per side, in the brown holes on the front. Tighten each screw by tapping it 2 times.'},
+  {part:'D',text:'Place the back panel behind everything.'}
  ],
  slots:function(pr){
   var s=[],c,zs=[0,50,100];
@@ -525,23 +525,23 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:6,name:'Scrivania Skrif',short:'Scrivania',art:'ART. 606',par:200,ox:188,oy:175,sc:1.5,
- parts:{A:PB('Pannello laterale',12,60,68,'wood'),G:PB('Pannello corto',12,60,40,'wood'),
-        D:PB('Pannello posteriore',116,4,44,'hb'),
-        P:PB('Piano',140,60,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:48},{face:'z',u:134,v:12},{face:'z',u:134,v:48}]),
-        Q:PB('Piano piccolo',100,50,12,'wood'),
-        K:PB('Cassetto',96,40,20,'wood',null,true),
-        M:PB('Maniglia',14,8,8,'metal',[{face:'y',u:7,v:4}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:6,name:'Desk Skrif',short:'Desk',art:'ART. 606',par:200,ox:188,oy:175,sc:1.5,
+ parts:{A:PB('Side panel',12,60,68,'wood'),G:PB('Short panel',12,60,40,'wood'),
+        D:PB('Back panel',116,4,44,'hb'),
+        P:PB('Top',140,60,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:48},{face:'z',u:134,v:12},{face:'z',u:134,v:48}]),
+        Q:PB('Small top',100,50,12,'wood'),
+        K:PB('Drawer',96,40,20,'wood',null,true),
+        M:PB('Handle',14,8,8,'metal',[{face:'y',u:7,v:4}]),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{A:2,G:1,D:1,P:1,Q:1,K:1,M:1,C:5,F:2},
  steps:[
-  {part:'A',text:'Metti in piedi i due pannelli laterali sulle impronte a terra.'},
-  {part:'D',text:'Appoggia il pannello posteriore tra i laterali, a metà altezza.'},
-  {part:'P',text:'Appoggia il piano sopra i pannelli laterali.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
-  {part:'K',sub:{w:96,d:40,h:20},text:'Assembla il cassetto, poi infilalo sotto il piano, tra i pannelli.'},
-  {part:'M',text:'Appoggia la maniglia al centro del fronte del cassetto.'},
-  {part:'F',text:'Fissa la maniglia con la vite lunga. Stringila toccandola 3 volte.'}
+  {part:'A',text:'Stand the two side panels on the footprints on the floor.'},
+  {part:'D',text:'Place the back panel between the side panels, at mid height.'},
+  {part:'P',text:'Place the top on the side panels.'},
+  {part:'C',text:'Put a screw in each brown hole on the top. Tighten them by tapping each 3 times.'},
+  {part:'K',sub:{w:96,d:40,h:20},text:'Assemble the drawer, then slide it under the top, between the panels.'},
+  {part:'M',text:'Place the handle at the center of the drawer front.'},
+  {part:'F',text:'Fasten the handle with the long screw. Tighten it by tapping it 3 times.'}
  ],
  slots:function(pr){
   var s=[],c;
@@ -567,19 +567,19 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:7,name:'Letto Sömn',short:'Letto',art:'ART. 707',par:240,ox:195,oy:145,sc:1.3,
- parts:{H:PB('Testiera',10,100,70,'wood'),T:PB('Pediera',10,100,40,'wood'),
-        R:PB('Sponda',160,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:134,v:14}]),
-        Q:PB('Sponda corta',120,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:94,v:14}]),
-        S:PB('Asse',12,84,4,'wood'),E:PB('Asse corta',12,60,4,'wood'),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:7,name:'Bed Sömn',short:'Bed',art:'ART. 707',par:240,ox:195,oy:145,sc:1.3,
+ parts:{H:PB('Headboard',10,100,70,'wood'),T:PB('Footboard',10,100,40,'wood'),
+        R:PB('Side rail',160,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:134,v:14}]),
+        Q:PB('Short side rail',120,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:94,v:14}]),
+        S:PB('Slat',12,84,4,'wood'),E:PB('Short slat',12,60,4,'wood'),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{H:1,T:1,R:2,Q:1,S:7,E:1,C:5,F:2},
  steps:[
-  {part:'H',text:'Appoggia la testiera, il lato alto del letto, sull\'impronta a sinistra.'},
-  {part:'T',text:'Appoggia la pediera, il lato basso, sull\'impronta di fronte.'},
-  {part:'R',text:'Appoggia le due sponde lunghe tra testiera e pediera, una per lato.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone delle sponde. Stringile toccandole 3 volte.'},
-  {part:'S',text:'Appoggia le 6 assi sul fondo, tra le due sponde, una accanto all\'altra.'}
+  {part:'H',text:'Place the headboard, the tall end of the bed, on the footprint on the left.'},
+  {part:'T',text:'Place the footboard, the low end, on the footprint in front.'},
+  {part:'R',text:'Place the two long side rails between the headboard and footboard, one on each side.'},
+  {part:'C',text:'Put a screw in each brown hole of the side rails. Tighten them by tapping each 3 times.'},
+  {part:'S',text:'Place the 6 slats on the bottom, between the two side rails, one next to the other.'}
  ],
  slots:function(pr){
   var s=[],c,both=['hd','ft'];
@@ -608,24 +608,24 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:8,name:'Cassettiera Låda',short:'Cassettiera',art:'ART. 808',par:330,ox:195,oy:230,sc:1.35,
- parts:{A:PB('Fianco alto',12,44,130,'wood'),G:PB('Fianco corto',12,44,90,'wood'),
-        D:PB('Pannello posteriore',96,4,130,'hb'),
-        B:PB('Ripiano',96,40,10,'wood'),E:PB('Ripiano corto',70,40,10,'wood'),
-        P:PB('Piano',120,44,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:32},{face:'z',u:114,v:12},{face:'z',u:114,v:32}]),
-        K:PB('Cassetto',92,38,28,'wood',null,true),J:PB('Cassetto basso',92,38,18,'wood',null,true),
-        M:PB('Maniglia',12,7,7,'metal',[{face:'y',u:6,v:3.5}]),N:PB('Maniglia lunga',30,7,7,'metal',[{face:'y',u:15,v:3.5}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:8,name:'Dresser Låda',short:'Dresser',art:'ART. 808',par:330,ox:195,oy:230,sc:1.35,
+ parts:{A:PB('Tall side',12,44,130,'wood'),G:PB('Short side',12,44,90,'wood'),
+        D:PB('Back panel',96,4,130,'hb'),
+        B:PB('Shelf',96,40,10,'wood'),E:PB('Short shelf',70,40,10,'wood'),
+        P:PB('Top',120,44,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:32},{face:'z',u:114,v:12},{face:'z',u:114,v:32}]),
+        K:PB('Drawer',92,38,28,'wood',null,true),J:PB('Low drawer',92,38,18,'wood',null,true),
+        M:PB('Handle',12,7,7,'metal',[{face:'y',u:6,v:3.5}]),N:PB('Long handle',30,7,7,'metal',[{face:'y',u:15,v:3.5}]),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{A:2,G:1,D:1,B:3,E:1,P:1,K:3,J:1,M:3,N:1,C:5,F:4},
  steps:[
-  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra.'},
-  {part:'D',text:'Appoggia il pannello posteriore tra i fianchi.'},
-  {part:'B',text:'Inserisci i 3 ripiani: uno in basso, uno a un terzo e uno a due terzi dell\'altezza.'},
-  {part:'P',text:'Appoggia il piano superiore sopra i fianchi.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
-  {part:'K',sub:{w:92,d:38,h:28},text:'Assembla un cassetto, poi infila i 3 cassetti nei tre vani, dal basso verso l\'alto.'},
-  {part:'M',text:'Appoggia una maniglia al centro del fronte di ogni cassetto.'},
-  {part:'F',text:'Fissa ogni maniglia con una vite lunga. Stringile toccandole 2 volte.'}
+  {part:'A',text:'Stand the two tall sides on the footprints on the floor.'},
+  {part:'D',text:'Place the back panel between the sides.'},
+  {part:'B',text:'Insert the 3 shelves: one at the bottom, one at one third and one at two thirds of the height.'},
+  {part:'P',text:'Place the top panel on top of the sides.'},
+  {part:'C',text:'Put a screw in each brown hole on the top. Tighten them by tapping each 3 times.'},
+  {part:'K',sub:{w:92,d:38,h:28},text:'Assemble a drawer, then slide the 3 drawers into the three compartments, from bottom to top.'},
+  {part:'M',text:'Place a handle at the center of each drawer front.'},
+  {part:'F',text:'Fasten each handle with a long screw. Tighten them by tapping each 2 times.'}
  ],
  slots:function(pr){
   var s=[],c,zb=[0,43,86],zd=[12,55,98],ord=[[4,3],[6,5],[8,7]];
@@ -661,23 +661,23 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:9,name:'Letto a castello Kojan',short:'Castello',art:'ART. 909',par:330,ox:205,oy:212,sc:1.05,
- parts:{B:PB('Montante',14,14,182,'wood'),A:PB('Montante corto',14,14,120,'wood'),
-        R:PB('Traversa',122,8,16,'wood',[{face:'y',u:24,v:8},{face:'y',u:98,v:8}]),
-        Q:PB('Traversa corta',90,8,16,'wood',[{face:'y',u:14,v:8},{face:'y',u:76,v:8}]),
-        L:PB('Pianale',122,64,4,'wood'),N:PB('Pianale corto',100,64,4,'wood'),
-        W:PB('Barriera',122,4,24,'wood'),
-        S:(function(o){o.rungs=[14,32,75,93,108,140];return o})(PB('Scaletta',6,40,152,'wood',[{face:'x',u:20,v:55},{face:'x',u:20,v:125}])),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+{id:9,name:'Bunk bed Kojan',short:'Bunk',art:'ART. 909',par:330,ox:205,oy:212,sc:1.05,
+ parts:{B:PB('Post',14,14,182,'wood'),A:PB('Short post',14,14,120,'wood'),
+        R:PB('Rail',122,8,16,'wood',[{face:'y',u:24,v:8},{face:'y',u:98,v:8}]),
+        Q:PB('Short rail',90,8,16,'wood',[{face:'y',u:14,v:8},{face:'y',u:76,v:8}]),
+        L:PB('Platform',122,64,4,'wood'),N:PB('Short platform',100,64,4,'wood'),
+        W:PB('Guard rail',122,4,24,'wood'),
+        S:(function(o){o.rungs=[14,32,75,93,108,140];return o})(PB('Ladder',6,40,152,'wood',[{face:'x',u:20,v:55},{face:'x',u:20,v:125}])),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{B:4,A:1,R:4,Q:1,L:2,N:1,W:1,S:1,C:9,F:3},
  steps:[
-  {part:'B',text:'Metti in piedi i 4 montanti alti sulle impronte a terra.'},
-  {part:'R',text:'Appoggia le 4 traverse tra i montanti: due in basso e due in alto, davanti e dietro.'},
-  {part:'C',text:'Metti una vite in ognuno degli 8 fori marroni delle traverse. Stringile toccandole 3 volte.'},
-  {part:'L',text:'Appoggia i due pianali tra le traverse: uno in basso e uno in alto.'},
-  {part:'W',text:'Appoggia la barriera davanti, sopra la traversa alta.'},
-  {part:'S',text:'Appoggia la scaletta sul lato corto del letto, contro i montanti.'},
-  {part:'F',text:'Fissa la scaletta con le 2 viti lunghe, nei fori marroni. Stringile toccandole 3 volte.'}
+  {part:'B',text:'Stand the 4 tall posts on the footprints on the floor.'},
+  {part:'R',text:'Place the 4 rails between the posts: two low and two high, front and back.'},
+  {part:'C',text:'Put a screw in each of the 8 brown holes of the rails. Tighten them by tapping each 3 times.'},
+  {part:'L',text:'Place the two platforms between the rails: one low and one high.'},
+  {part:'W',text:'Place the guard rail at the front, on top of the high rail.'},
+  {part:'S',text:'Place the ladder on the short end of the bed, against the posts.'},
+  {part:'F',text:'Fasten the ladder with the 2 long screws, in the brown holes. Tighten them by tapping each 3 times.'}
  ],
  slots:function(pr){
   var s=[],c,P=[[0,0,1],[136,0,4],[0,66,3],[136,66,6]],posts=['p0','p1','p2','p3'];
@@ -717,31 +717,31 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:10,name:'Armadio Stor',short:'Armadio',art:'ART. 1010',par:420,ox:190,oy:239,sc:1.25,
- parts:{A:PB('Fianco alto',14,44,160,'wood'),G:PB('Fianco corto',14,44,110,'wood'),
-        D:PB('Pannello posteriore',112,4,160,'hb'),
+{id:10,name:'Wardrobe Stor',short:'Wardrobe',art:'ART. 1010',par:420,ox:190,oy:239,sc:1.25,
+ parts:{A:PB('Tall side',14,44,160,'wood'),G:PB('Short side',14,44,110,'wood'),
+        D:PB('Back panel',112,4,160,'hb'),
         B:PB('Base',112,40,12,'wood'),
-        V:PB('Divisorio',10,40,148,'wood'),Y:PB('Divisorio corto',10,40,100,'wood'),
-        S:PB('Ripiano',51,40,10,'wood'),E:PB('Ripiano lungo',70,40,10,'wood'),
-        R:PB('Barra appendiabiti',51,6,6,'metal'),T:PB('Barra corta',30,6,6,'metal'),
-        P:PB('Piano',140,44,12,'wood',[{face:'z',u:7,v:12},{face:'z',u:7,v:32},{face:'z',u:133,v:12},{face:'z',u:133,v:32}]),
-        N:PB('Anta',56,4,148,'wood',[{face:'y',u:8,v:18},{face:'y',u:8,v:128}]),
-        M:PB('Maniglia',6,8,24,'metal',[{face:'y',u:3,v:12}]),K:PB('Maniglia lunga',6,8,40,'metal',[{face:'y',u:3,v:20}]),
-        C:PS('Vite',14),F:PS('Vite lunga',26)},
+        V:PB('Divider',10,40,148,'wood'),Y:PB('Short divider',10,40,100,'wood'),
+        S:PB('Shelf',51,40,10,'wood'),E:PB('Long shelf',70,40,10,'wood'),
+        R:PB('Hanging rail',51,6,6,'metal'),T:PB('Short bar',30,6,6,'metal'),
+        P:PB('Top',140,44,12,'wood',[{face:'z',u:7,v:12},{face:'z',u:7,v:32},{face:'z',u:133,v:12},{face:'z',u:133,v:32}]),
+        N:PB('Door',56,4,148,'wood',[{face:'y',u:8,v:18},{face:'y',u:8,v:128}]),
+        M:PB('Handle',6,8,24,'metal',[{face:'y',u:3,v:12}]),K:PB('Long handle',6,8,40,'metal',[{face:'y',u:3,v:20}]),
+        C:PS('Screw',14),F:PS('Long screw',26)},
  box:{A:2,G:1,D:1,B:1,V:1,Y:1,S:2,E:1,R:1,T:1,P:1,N:2,M:2,K:1,C:5,F:7},
  steps:[
-  {part:'A',text:'Metti in piedi i due fianchi alti sulle impronte a terra.'},
-  {part:'D',text:'Appoggia il pannello posteriore tra i fianchi.'},
-  {part:'B',text:'Appoggia la base tra i fianchi, in basso.'},
-  {part:'V',text:'Metti il divisorio alto al centro, sopra la base.'},
-  {part:'S',text:'Inserisci i due ripiani nel vano di sinistra: uno a metà e uno in alto.'},
-  {part:'R',text:'Appoggia la barra appendiabiti nel vano di destra, in alto.'},
-  {part:'P',text:'Appoggia il piano superiore sopra tutto.'},
-  {part:'C',text:'Metti una vite in ogni foro marrone sul piano. Stringile toccandole 3 volte.'},
-  {part:'N',text:'Monta le due ante sul fronte, una a sinistra e una a destra.'},
-  {part:'F',text:'Fissa le ante con 2 viti lunghe per ognuna, nei fori marroni sui bordi esterni. Stringile toccandole 2 volte.'},
-  {part:'M',text:'Appoggia una maniglia sul bordo interno di ogni anta.'},
-  {part:'F',text:'Fissa ogni maniglia con una vite lunga. Stringile toccandole 2 volte.'}
+  {part:'A',text:'Stand the two tall sides on the footprints on the floor.'},
+  {part:'D',text:'Place the back panel between the sides.'},
+  {part:'B',text:'Place the base between the sides, at the bottom.'},
+  {part:'V',text:'Place the tall divider in the center, on top of the base.'},
+  {part:'S',text:'Insert the two shelves in the left compartment: one at mid height and one at the top.'},
+  {part:'R',text:'Place the hanging rail in the right compartment, at the top.'},
+  {part:'P',text:'Place the top panel on top of everything.'},
+  {part:'C',text:'Put a screw in each brown hole on the top. Tighten them by tapping each 3 times.'},
+  {part:'N',text:'Mount the two doors on the front, one on the left and one on the right.'},
+  {part:'F',text:'Fasten the doors with 2 long screws each, in the brown holes on the outer edges. Tighten them by tapping each 2 times.'},
+  {part:'M',text:'Place a handle on the inner edge of each door.'},
+  {part:'F',text:'Fasten each handle with a long screw. Tighten them by tapping each 2 times.'}
  ],
  slots:function(pr){
   var s=[],c;
@@ -787,22 +787,22 @@ var LEVELS=[
 }
 ];
 
-/* ---------- pannello posteriore: ruota, chiodi, rimetti in piedi ---------- */
+/* ---------- back panel: turn over, nails, stand back up ---------- */
 function addBackPanel(L){
   var D=L.parts.D;
-  if(!D||D.name!=='Pannello posteriore')return;
+  if(!D||D.name!=='Back panel')return;
   var kD=-1;L.steps.forEach(function(st,i){if(st.part==='D')kD=i});
   if(kD<0)return;
   var nk=['Y','U','V','T','Q','H','J','X','Z'].filter(function(k){return !L.parts[k]})[0];
-  L.parts[nk]=PS('Chiodo',12);L.parts[nk].nail=true;L.box[nk]=4;
+  L.parts[nk]=PS('Nail',12);L.parts[nk].nail=true;L.box[nk]=4;
   var st0=L.steps.slice(),out=[];
   st0.forEach(function(st,i){
     if(i===kD){
-      out.push({turn:'down',label:'Ruota il mobile',text:'Appoggia il mobile a faccia in giù, per lavorare sul retro. Premi il pulsante.'});
-      st=Object.assign({},st,{text:'Appoggia il pannello posteriore sul retro del mobile.'});
+      out.push({turn:'down',label:'Turn the furniture over',text:'Lay the furniture face down to work on the back. Press the button.'});
+      st=Object.assign({},st,{text:'Place the back panel on the back of the furniture.'});
       out.push(st);
-      out.push({part:nk,text:'Infila un chiodo in ognuno dei 4 angoli del pannello, così resta sospeso al retro del mobile. Battili toccandoli 2 volte.'});
-      out.push({turn:'up',label:'Rimetti in piedi il mobile',text:'Ora puoi rimettere il mobile in piedi. Premi il pulsante.'});
+      out.push({part:nk,text:'Put a nail in each of the 4 corners of the panel, so it stays attached to the back of the furniture. Tap each nail once to hammer it in.'});
+      out.push({turn:'up',label:'Stand the furniture back up',text:'Now you can stand the furniture back up. Press the button.'});
     }else out.push(st);
   });
   L.steps=out;L.par+=40;
@@ -823,29 +823,29 @@ function addBackPanel(L){
     var top=Dd-bk.g.y,ins=7;
     [[ins,ins],[D.w-ins,ins],[ins,D.h-ins],[D.w-ins,D.h-ins]].forEach(function(a,i){
       var u=bk.g.x+a[0],v=bk.g.z+a[1],c=prL(u,v,top);
-      s.push({id:'nail'+i,part:nk,step:kD+2,z:20+i,nail:true,g:{face:'z',f:top,u:u,v:v},cx:c[0],cy:c[1],r:12,tr:11,req:[bk.id],tn:2});
+      s.push({id:'nail'+i,part:nk,step:kD+2,z:20+i,nail:true,g:{face:'z',f:top,u:u,v:v},cx:c[0],cy:c[1],r:12,tr:11,req:[bk.id],tn:1});
     });
     return s;
   };
 }
 LEVELS.forEach(addBackPanel);
 
-/* ---------- sotto-montaggio del cassetto ---------- */
+/* ---------- drawer sub-assembly ---------- */
 function makeDrawerSub(sp){
   var w=sp.w,d=sp.d,h=sp.h,t=3,hh=h-3,sd=d-2*t,mid=3+hh/2;
   var sc=Math.min(3.2,400/((w+d)*K),300/(h+(w+d)*.5));
   var ox=240-((w-d)*K/2)*sc,oy=190-(((w+d)/2-h)/2)*sc;
-  return {id:0,sub:true,name:'Cassetto',short:'Cassetto',art:'SOTTO-MONTAGGIO',par:60,ox:ox,oy:oy,sc:sc,
-   parts:{F:PB('Fondo',w,d,3,'hb'),R:PB('Pannello posteriore',w,t,hh,'wood'),L:PB('Fianco',t,sd,hh,'wood'),
-          Z:PB('Frontale',w,t,hh,'wood',[{face:'y',u:8,v:hh/2},{face:'y',u:w-8,v:hh/2}]),
-          Y:PB('Fianco corto',t,sd-14,hh,'wood'),X:PB('Frontale basso',w,t,hh-8,'wood'),C:PS('Vite',14)},
+  return {id:0,sub:true,name:'Drawer',short:'Drawer',art:'SUB-ASSEMBLY',par:60,ox:ox,oy:oy,sc:sc,
+   parts:{F:PB('Bottom',w,d,3,'hb'),R:PB('Back panel',w,t,hh,'wood'),L:PB('Side',t,sd,hh,'wood'),
+          Z:PB('Front',w,t,hh,'wood',[{face:'y',u:8,v:hh/2},{face:'y',u:w-8,v:hh/2}]),
+          Y:PB('Short side',t,sd-14,hh,'wood'),X:PB('Low front',w,t,hh-8,'wood'),C:PS('Screw',14)},
    box:{F:1,R:1,L:2,Z:1,Y:1,X:1,C:3},
    steps:[
-    {part:'F',text:'Appoggia il fondo sul piano di lavoro, sull\'impronta.'},
-    {part:'R',text:'Appoggia il pannello posteriore sul bordo lungo del fondo, dalla parte opposta a te.'},
-    {part:'L',text:'Appoggia i due fianchi sui bordi corti del fondo, uno per lato.'},
-    {part:'Z',text:'Appoggia il frontale davanti, tra i due fianchi.'},
-    {part:'C',text:'Metti una vite in ognuno dei due fori marroni del frontale. Stringile toccandole 2 volte.'}
+    {part:'F',text:'Place the bottom on the work surface, on the footprint.'},
+    {part:'R',text:'Place the back panel on the long edge of the bottom, the side farthest from you.'},
+    {part:'L',text:'Place the two sides on the short edges of the bottom, one on each side.'},
+    {part:'Z',text:'Place the front panel at the front, between the two sides.'},
+    {part:'C',text:'Put a screw in each of the two brown holes of the front panel. Tighten them by tapping each 2 times.'}
    ],
    slots:function(pr){
     var s=[],c;
@@ -869,7 +869,7 @@ function makeDrawerSub(sp){
   };
 }
 
-/* ---------- stato ---------- */
+/* ---------- state ---------- */
 var idx=0,cur=LEVELS[0],S=null,sel=null,drag=null,ghost=null,hintTimer=null,toastTimer=null;
 var best={};
 try{best=JSON.parse(localStorage.getItem('montaggio-best')||'{}')}catch(e){best={}}
@@ -894,7 +894,7 @@ function load(i,intro){
   if(!intro)startShuffle();
 }
 
-/* ---------- disegno ---------- */
+/* ---------- drawing ---------- */
 function icon(k,scale){
   var b=bb(k),pad=5,vw=b.x1-b.x0+2*pad,vh=b.y1-b.y0+2*pad;
   return '<svg class="ico" width="'+(vw*scale).toFixed(1)+'" height="'+(vh*scale).toFixed(1)+'" viewBox="'+(b.x0-pad).toFixed(1)+' '+(b.y0-pad).toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1)+'" aria-hidden="true">'+drawPart(k,pr0,0,0,0,true)+'</svg>';
@@ -975,13 +975,13 @@ var FLIPSVG='<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
 
 function renderManual(){
   var steps=cur.steps,total=steps.length,i=Math.min(S.step,total-1),st=steps[i],need='',text=st.text;
-  if(S.done){text='Montaggio completato.'}
+  if(S.done){text='Assembly complete.'}
   if(st.part){
     var p=cur.parts[st.part],b=bb(st.part);
     var sc=Math.min(1.8,68/Math.max(b.x1-b.x0,b.y1-b.y0));
     var rem=S.slots.filter(function(s){return s.step===i&&!s.filled}).length;
     var tight=S.slots.filter(function(s){return s.step===i&&s.tn&&s.filled&&s.t<s.tn}).length;
-    var qty=rem>0?'× '+rem:(tight>0?'da stringere: '+tight:'fatto');
+    var qty=rem>0?'× '+rem:(tight>0?'to tighten: '+tight:'fatto');
     need='<div class="need"><div class="needicon">'+icon(st.part,sc)+'</div><div class="needtxt"><span class="code">'+lab(st.part)+'</span><span class="nm">'+p.name+'</span><span class="qty">'+qty+'</span></div></div>';
   }else{
     need='<div class="need"><div class="needicon">'+FLIPSVG+'</div><div class="needtxt"><span class="nm">'+st.label+'</span></div></div>';
@@ -989,11 +989,11 @@ function renderManual(){
   var dots=steps.map(function(_,j){return '<li class="'+(j<S.step?'done':j===S.step&&!S.done?'now':'')+'">'+(j<S.step?'✓':(j+1))+'</li>'}).join('');
   var canFlip=!!(st.flip||st.turn)&&S.step===i&&!S.done&&!S.busy&&S.started;
   var needSub=!!st.sub&&!S.subDone[i]&&!S.done&&S.started;
-  var btns=(needSub?'<button class="btn" id="subbtn">Assembla il cassetto</button>':'')+((st.flip||st.turn)?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
-           '<button class="btn ghost" id="hint"'+(S.done||!S.started?' disabled':'')+'>Suggerimento −30</button>';
-  manual.innerHTML='<div class="mtop"><span>'+cur.art+' · '+cur.name+'</span><span>Pagina '+(i+1)+'/'+total+'</span></div>'+
+  var btns=(needSub?'<button class="btn" id="subbtn">Assemble the drawer</button>':'')+((st.flip||st.turn)?'<button class="btn" id="flip"'+(canFlip?'':' disabled')+'>'+st.label+'</button>':'')+
+           '<button class="btn ghost" id="hint"'+(S.done||!S.started?' disabled':'')+'>Hint −30</button>';
+  manual.innerHTML='<div class="mtop"><span>'+cur.art+' · '+cur.name+'</span><span>Page '+(i+1)+'/'+total+'</span></div>'+
     '<div class="mmain"><div class="stepnum">'+(i+1)+'</div>'+need+'</div>'+
-    '<p class="txt">'+text+'</p><ol class="dots" aria-label="Passaggi">'+dots+'</ol><div class="mact">'+btns+'</div>';
+    '<p class="txt">'+text+'</p><ol class="dots" aria-label="Steps">'+dots+'</ol><div class="mact">'+btns+'</div>';
 }
 
 function renderTray(){
@@ -1048,7 +1048,7 @@ function renderLevels(){
   if(typeof Music!=='undefined'&&Music&&Music.refresh)setTimeout(Music.refresh,0);
   $('#levels').innerHTML=LEVELS.map(function(l,i){
     var b=best[l.id],open=unlocked(i);
-    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Completa il livello precedente per sbloccarlo"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':''):LOCK)+'</button>';
+    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Complete the previous level to unlock it"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':''):LOCK)+'</button>';
   }).join('');
 }
 function setScore(){scoreEl.textContent=S.score}
@@ -1070,7 +1070,7 @@ function penalty(n,msg,x,y){
   floater(x,y,'−'+n,true);shake();toast(msg,'bad');setScore();
 }
 
-/* ---------- logica di gioco ---------- */
+/* ---------- game logic ---------- */
 function stepDone(i){
   var sl=S.slots.filter(function(s){return s.step===i});
   return sl.length>0&&sl.every(function(s){return s.filled&&(!s.tn||s.t>=s.tn)});
@@ -1080,7 +1080,7 @@ function afterAction(){
   if(st&&!st.flip&&!st.turn&&stepDone(S.step)){
     S.step++;S.hint=false;
     if(S.step<cur.steps.length){
-      toast('Passaggio completato','good');
+      toast('Step complete','good');
       var ns=cur.steps[S.step];
       if(ns&&ns.sub&&!S.subDone[S.step])setTimeout(openSub,800);
     }
@@ -1107,9 +1107,9 @@ function drop(k,p){
   var ok=c.filter(function(s){return s.step===S.step&&enabled(s)&&s.part===k})[0];
   if(ok){place(ok);return}
   var s=c[0];
-  if(s.step===S.step&&enabled(s)){penalty(30,'Pezzo sbagliato. Controlla il codice nel manuale.',s.cx,s.cy)}
-  else if(s.part===k){penalty(15,'Non ancora: segui l\'ordine del manuale.',s.cx,s.cy)}
-  else{penalty(30,'Questo pezzo non va qui.',s.cx,s.cy)}
+  if(s.step===S.step&&enabled(s)){penalty(30,'Wrong piece. Check the code in the manual.',s.cx,s.cy)}
+  else if(s.part===k){penalty(15,'Not yet: follow the order in the manual.',s.cx,s.cy)}
+  else{penalty(30,'This piece does not go here.',s.cx,s.cy)}
 }
 function tap(id){
   var s=S.by[id];
@@ -1183,19 +1183,19 @@ function finish(){
   render();
   var hasNext=idx<LEVELS.length-1;
   var firstFin=(idx===LEVELS.length-1&&!prev);
-  var msg=(firstFin?'Hai sbloccato la Finnish mode: tocca la bandierina in alto. ':'')+(left>0?'Ti avanzano '+left+' pezzi ('+leftList.join(', ')+'). Erano ricambi, il mobile sta in piedi.':'Hai usato tutti i pezzi della scatola.');
+  var msg=(firstFin?'You unlocked Finnish mode: tap the flag at the top. ':'')+(left>0?'You have '+left+' pieces left over ('+leftList.join(', ')+'). They were spares, the furniture stands fine.':'You used every piece in the box.');
   setTimeout(function(){
     var r=$('#result');
-    r.innerHTML='<div class="card" role="dialog" aria-labelledby="rest"><div class="bigstars" aria-label="'+st+' stelle su 3">'+'★'.repeat(st)+'<span style="opacity:.3">'+'★'.repeat(3-st)+'</span></div>'+
-      '<h2 id="rest">'+cur.name+' montato</h2><p>'+msg+'</p>'+
-      '<dl class="rows"><div><dt>Punti di montaggio</dt><dd>'+(total-bonus)+'</dd></div><div><dt>Bonus velocità ('+fmt(S.elapsed)+')</dt><dd>+'+bonus+'</dd></div><div><dt>Errori</dt><dd>'+S.errors+'</dd></div>'+
-      '<div class="tot"><dt>Totale</dt><dd>'+total+(newRec?' · record':'')+'</dd></div></dl>'+
-      '<div class="crow"><button class="btn" id="again">Rigioca</button>'+(hasNext?'<button class="btn ghost" id="next">Livello successivo</button>':'<button class="btn ghost" id="first">Torna al livello 1</button>')+'</div></div>';
+    r.innerHTML='<div class="card" role="dialog" aria-labelledby="rest"><div class="bigstars" aria-label="'+st+' stars out of 3">'+'★'.repeat(st)+'<span style="opacity:.3">'+'★'.repeat(3-st)+'</span></div>'+
+      '<h2 id="rest">'+cur.name+' assembled</h2><p>'+msg+'</p>'+
+      '<dl class="rows"><div><dt>Assembly points</dt><dd>'+(total-bonus)+'</dd></div><div><dt>Speed bonus ('+fmt(S.elapsed)+')</dt><dd>+'+bonus+'</dd></div><div><dt>Mistakes</dt><dd>'+S.errors+'</dd></div>'+
+      '<div class="tot"><dt>Total</dt><dd>'+total+(newRec?' · new record':'')+'</dd></div></dl>'+
+      '<div class="crow"><button class="btn" id="again">Play again</button>'+(hasNext?'<button class="btn ghost" id="next">Next level</button>':'<button class="btn ghost" id="first">Back to level 1</button>')+'</div></div>';
     r.hidden=false;
   },700);
 }
 
-/* ---------- trascinamento ---------- */
+/* ---------- dragging ---------- */
 function toStage(cx,cy){
   var pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;
   var m=svg.getScreenCTM();if(!m)return{x:-1,y:-1};
@@ -1218,7 +1218,7 @@ function endDrag(e,cancel){
   var moved=Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8;
   if(!moved){
     sel=(sel===d.k)?null:d.k;renderTray();
-    if(sel)toast('Tocca il punto dove va il pezzo');
+    if(sel)toast('Tap the spot where the piece goes');
     return;
   }
   sel=null;
@@ -1241,7 +1241,7 @@ function openSub(){
   render();startShuffle();
 }
 function finishSub(){
-  S.done=true;render();toast('Cassetto montato','good');
+  S.done=true;render();toast('Drawer assembled','good');
   setTimeout(closeSub,1100);
 }
 function closeSub(){
@@ -1249,7 +1249,7 @@ function closeSub(){
   cur=c.cur;S=c.S;setUI(UI0);sel=null;
   $('#subov').hidden=true;
   S.busy=false;S.subDone[c.step]=true;S.score+=sb.score;S.errors+=sb.errors;S.streak=0;
-  render();toast('Cassetto montato. Gli altri seguono lo stesso schema','good');
+  render();toast('Drawer assembled. The others follow the same pattern','good');
 }
 function onUp(e){endDrag(e,false)}
 function onCancel(e){endDrag(e,true)}
@@ -1308,7 +1308,7 @@ setInterval(function(){
 },250);
 
 
-/* ---------- musica: smooth jazz sintetizzato (composizione originale, nessun file audio) ---------- */
+/* ---------- music: synthesized smooth jazz (original composition, no audio files) ---------- */
 var Music=(function(){
   var ac=null,master,send,tm=null,start=0,s=0,running=false,wantOn=true,lastMel=76,bpm=82,mode='jazz';
   try{if(localStorage.getItem('montaggio-music')==='off')wantOn=false}catch(e){}
@@ -1347,20 +1347,20 @@ var Music=(function(){
   function stepTime(i){var beat=60/bpm;return start+Math.floor(i/2)*beat+(i%2?beat*.64:0)}
   function play(i,t){
     var bar=Math.floor(i/8)%8,k=i%8,c=CH[bar],nx=CH[(bar+1)%8],beat=60/bpm;
-    // contrabbasso che cammina
+    // walking bass
     if(k%2===0){
       var q=k/2,n=q===0?c.r:q===1?c.r+7:q===2?c.r+12:(nx.r+(c.r<nx.r?-1:1));
       bass(t,n,beat*.92);
     }
-    // piano elettrico: accordo lungo sul primo tempo, colpi sincopati
+    // electric piano: long chord on beat one, syncopated stabs
     if(k===0)c.v.forEach(function(n,j){keys(t+j*.012,n,beat*3.2,.8)});
     if(k===3&&Math.random()<.75)c.v.forEach(function(n){keys(t,n+0,beat*.7,.5)});
     if(k===5&&Math.random()<.35)c.v.slice(1).forEach(function(n){keys(t,n,beat*.6,.4)});
-    // spazzole: ride swing e "chick" sui tempi 2 e 4
+    // brushes: swing ride and "chick" on beats 2 and 4
     if(k%2===0)brush(t,.9,5200,.16);
     if(k===3||k===7)brush(t,.5,6200,.1);
     if(k===2||k===6)brush(t,.7,2600,.09);
-    // melodia sparsa che segue l'accordo
+    // sparse melody following the chord
     var pool=[];c.v.forEach(function(n){pool.push(n+12,n+24)});pool.push(c.v[3]+14);
     var pr={0:.45,1:.2,2:.3,3:.35,4:.25,5:.3,6:.2,7:.2}[k];
     if(Math.random()<pr){
@@ -1375,7 +1375,7 @@ var Music=(function(){
     while(stepTime(s)<ac.currentTime+.4){play(s,Math.max(stepTime(s),ac.currentTime));s++}
   }
 
-  /* ---- Finnish mode: Ievan polkka (melodia tradizionale), arrangiamento sintetizzato ---- */
+  /* ---- Finnish mode: Ievan polkka (traditional melody), synthesized arrangement ---- */
   var fin=false,finI=0,finT0=0,finEv=null,FB=60/126,FU=FB/2;
   try{fin=localStorage.getItem('montaggio-fin')==='on'}catch(e){}
   function buildFin(){
@@ -1438,7 +1438,7 @@ var Music=(function(){
   }
   function finReset(){finI=0;finT0=ac.currentTime+.2}
 
-  /* ---- "Perkele!": voce sintetizzata a formanti (o voce finlandese del dispositivo, se c'è) ---- */
+  /* ---- "Perkele!": formant-synthesized fallback voice ---- */
   function perkeleSynth(cx,dest,t){
     var src=cx.createOscillator(),vg=cx.createGain(),sum=cx.createGain();
     src.type='sawtooth';
@@ -1448,25 +1448,25 @@ var Music=(function(){
     for(i=0;i<3;i++){var b=cx.createBiquadFilter();b.type='bandpass';b.Q.value=[7,9,11][i];var gg=cx.createGain();gg.gain.value=[5,3.2,1.6][i];src.connect(b);b.connect(gg);gg.connect(sum);filt.push(b)}
     function form(tt,v){for(var j=0;j<3;j++){filt[j].frequency.setValueAtTime(filt[j].frequency.value||v[j],tt);filt[j].frequency.linearRampToValueAtTime(v[j],tt+.03)}}
     filt.forEach(function(b,j){b.frequency.setValueAtTime(fm[0][j],t)});
-    // altezza: urlato, scende alla fine
+    // pitch: shouted, falls at the end
     src.frequency.setValueAtTime(150,t);src.frequency.linearRampToValueAtTime(175,t+.12);src.frequency.linearRampToValueAtTime(140,t+.3);
     src.frequency.linearRampToValueAtTime(150,t+.5);src.frequency.linearRampToValueAtTime(95,t+.95);
-    // sillaba PER
+    // syllable PER
     form(t+.05,fm[0]);form(t+.31,fm[1]);
     vg.gain.setValueAtTime(.0001,t);vg.gain.setValueAtTime(.0001,t+.045);vg.gain.linearRampToValueAtTime(1,t+.07);vg.gain.setValueAtTime(1,t+.27);
     vg.gain.linearRampToValueAtTime(.55,t+.31);
-    // r vibrante: il gain batte velocemente
+    // trilled r: the gain flutters quickly
     for(i=0;i<3;i++){vg.gain.setValueAtTime(.7,t+.31+i*.035);vg.gain.setValueAtTime(.12,t+.3275+i*.035)}
     vg.gain.setValueAtTime(.0001,t+.42);
-    // sillaba KE
+    // syllable KE
     form(t+.46,fm[2]);
     vg.gain.setValueAtTime(.0001,t+.455);vg.gain.linearRampToValueAtTime(.85,t+.49);vg.gain.setValueAtTime(.85,t+.57);
-    // sillaba LE
+    // syllable LE
     form(t+.58,fm[3]);vg.gain.linearRampToValueAtTime(.6,t+.6);
     form(t+.65,fm[2]);vg.gain.linearRampToValueAtTime(.9,t+.68);vg.gain.setValueAtTime(.9,t+.8);vg.gain.exponentialRampToValueAtTime(.0001,t+1);
     sum.connect(vg);
     var master2=cx.createGain();master2.gain.value=.55;vg.connect(master2);master2.connect(dest);
-    // consonanti: p (scoppio) e k (scoppio)
+    // consonants: p (burst) and k (burst)
     var nbuf=cx.createBuffer(1,cx.sampleRate*.2,cx.sampleRate),d=nbuf.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     function burst(tt,fr,len,v){var s=cx.createBufferSource(),bp=cx.createBiquadFilter(),g=cx.createGain();s.buffer=nbuf;bp.type='bandpass';bp.frequency.value=fr;bp.Q.value=1.2;
       g.gain.setValueAtTime(v,tt);g.gain.exponentialRampToValueAtTime(.0001,tt+len);s.connect(bp);bp.connect(g);g.connect(dest);s.start(tt);s.stop(tt+len+.02)}
@@ -1499,7 +1499,7 @@ var Music=(function(){
     if(!un&&fin){fin=false}
     mode=(un&&fin)?'fin':'jazz';
     if(fb){fb.hidden=!un;fb.setAttribute('aria-pressed',(un&&fin)?'true':'false');
-      fb.setAttribute('aria-label',(un&&fin)?'Finnish mode attiva: tocca per tornare allo smooth jazz':'Finnish mode: tocca per attivarla')}
+      fb.setAttribute('aria-label',(un&&fin)?'Finnish mode on: tap to go back to smooth jazz':'Finnish mode: tap to turn it on')}
     if(bb)bb.hidden=!(un&&fin);
   }
   function setFin(){
@@ -1535,7 +1535,7 @@ var Music=(function(){
   function btn(){
     var b=document.getElementById('mute');if(!b)return;
     b.setAttribute('aria-pressed',wantOn?'true':'false');
-    b.setAttribute('aria-label',wantOn?'Musica attiva: tocca per silenziare':'Musica spenta: tocca per riattivare');
+    b.setAttribute('aria-label',wantOn?'Music on: tap to mute':'Music off: tap to turn it on');
     b.classList.toggle('off',!wantOn);
   }
   function toggle(){
@@ -1560,7 +1560,7 @@ var Music=(function(){
 })();
 
 
-/* ---------- Finnish mode: barra dello stress ---------- */
+/* ---------- Finnish mode: stress bar ---------- */
 var Stress=(function(){
   var T=30,sec=0,last=performance.now(),bar=document.getElementById('stress'),fill=bar.querySelector('i'),msg=document.getElementById('stressmsg'),stg=document.getElementById('stage');
   function active(){
@@ -1588,7 +1588,7 @@ var Stress=(function(){
   return {reset:reset};
 })();
 
-/* ---------- installazione come app ---------- */
+/* ---------- installing as an app ---------- */
 var installEv=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();installEv=e;var b=document.getElementById('install');if(b)b.hidden=false;

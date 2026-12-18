@@ -1,56 +1,56 @@
 # Furniture Assembly
 
-Gioco da browser in cui monti mobili in kit seguendo il manuale, in vista isometrica.
+A browser game where you assemble flat-pack furniture by following the manual, in isometric view.
 
-**Gioca online:** https://infoaxy88-cmyk.github.io/Furniture_Assembly/
+**Play online:** https://infoaxy88-cmyk.github.io/Furniture_Assembly/
 
-## Come si gioca
+## How to play
 
-- Il manuale mostra il pezzo da usare: codice, forma e quantità.
-- Trascina il pezzo dalla scatola sul mobile (su touch: tocca il pezzo, poi il punto).
-- Le viti a stella vanno nei fori marroni: toccale per stringerle.
-- Ogni pezzo giusto vale 100 punti, gli errori ne tolgono. Contano anche la serie senza errori e il tempo.
-- Alla fine avanzerà qualche pezzo. È normale.
+- The manual shows the piece to use: code, shape and quantity.
+- Drag the piece from the box onto the furniture (on touch screens: tap the piece, then the spot).
+- Phillips screws go in the brown holes: tap them to tighten.
+- Every correct piece is worth 100 points, mistakes take some away. A streak without mistakes and your time count too.
+- Some pieces will be left over at the end. That is normal.
 
-## Livelli
+## Levels
 
-Si sblocca un livello alla volta: il successivo si apre completando quello in corso. Il progresso e i record restano salvati nel browser.
+One level unlocks at a time: the next one opens when you complete the current one. Progress and records are saved in the browser.
 
-1. Sgabello Pino
-2. Libreria Pico
-3. Tavolo Brio
-4. Comodino Nox
-5. Scaffale Kube
-6. Scrivania Skrif
-7. Letto Sömn
-8. Cassettiera Låda
-9. Letto a castello Kojan
-10. Armadio Stor
+1. Stool Pino
+2. Bookcase Pico
+3. Table Brio
+4. Nightstand Nox
+5. Shelving Kube
+6. Desk Skrif
+7. Bed Sömn
+8. Dresser Låda
+9. Bunk bed Kojan
+10. Wardrobe Stor
 
-Nei livelli 6 e 8 i cassetti sono cavi e vanno montati: allo step del cassetto si apre un riquadro di sotto-montaggio (fondo, retro, due fianchi, frontale, viti a stella) da completare prima di proseguire.
+In levels 6 and 8 the drawers are hollow and have to be assembled: at the drawer step a sub-assembly window opens (bottom, back, two sides, front, Phillips screws) that you complete before moving on.
 
-A ogni inizio livello i pezzi della scatola vengono rimescolati con un'animazione e le lettere cambiano a caso: il manuale usa sempre le stesse lettere della scatola in quel momento, quindi bisogna riconoscere il pezzo dal disegno e dal nome, oltre che dal codice.
+At the start of every level the pieces in the box are shuffled with an animation and their letters change at random: the manual always uses the letters shown in the box at that moment, so you have to recognize the piece by its picture and name as well as its code.
 
-Quando c'è un pannello posteriore (libreria, comodino, scaffale, scrivania, cassettiera, armadio) il montaggio ha tre passaggi in più: ruotare il mobile a faccia in giù, infilare 4 chiodi negli angoli del pannello e rimettere il mobile in piedi.
+When there is a back panel (bookcase, nightstand, shelving, desk, dresser, wardrobe) assembly has three extra steps: turn the furniture face down, put a nail in each of the 4 corners of the panel (one tap each), and stand the furniture back up.
 
-## Installare come app
+## Install as an app
 
-Il gioco è una PWA: aperto da un indirizzo https (per esempio GitHub Pages) si può installare e poi funziona anche senza rete.
+The game is a PWA: opened from an https address (for example GitHub Pages) it can be installed and then works without a network connection.
 
-- Android / Chrome: compare il pulsante "Installa" in alto, oppure menu ⋮ → Installa app.
-- iPhone / Safari: Condividi → Aggiungi alla schermata Home.
+- Android / Chrome: an "Install" button appears at the top, or use menu ⋮ → Install app.
+- iPhone / Safari: Share → Add to Home Screen.
 
-## Musica
+## Music
 
-La colonna sonora smooth jazz (piano elettrico, contrabbasso, spazzole e una melodia che improvvisa sull'armonia) è composta e sintetizzata dal gioco stesso con Web Audio: non ci sono file audio, quindi nessun diritto da gestire e funziona offline. Parte al primo tocco e si silenzia con il pulsante ♪ in alto; la scelta viene ricordata.
+The smooth jazz soundtrack (electric piano, walking bass, brushes and a melody that improvises over the harmony) is composed and synthesized by the game itself with Web Audio: there are no audio files, so there are no rights to manage, and it works offline. It starts on the first tap and is muted with the ♪ button at the top; your choice is remembered.
 
 ## Finnish mode
 
-Completato l'ultimo livello si sblocca la Finnish mode, con una bandierina finlandese in alto. Se la attivi, la musica passa dallo smooth jazz a Ievan polkka (melodia tradizionale finlandese, arrangiata e sintetizzata dal gioco) e compare un pulsante a fumetto "?@#!" che, premuto, dice "Perkele!". Il grido è la registrazione in `audio/perkele.mp3`; se il browser non riesce a riprodurla, il gioco ripiega su una voce sintetizzata.
+Completing the last level unlocks Finnish mode, with a Finnish flag at the top. When you turn it on, the music switches from smooth jazz to Ievan polkka (a traditional Finnish tune, arranged and synthesized by the game) and a speech-bubble button "?@#!" appears that says "Perkele!" when pressed. The shout is the recording in `audio/perkele.mp3`; if the browser cannot play it, the game falls back to a synthesized voice.
 
-Con la Finnish mode attiva compare in alto una barra rossa dello stress che si riempie in 30 secondi mentre giochi. Nei primi due terzi non succede nulla; nell'ultimo terzo la vista del mobile si sfuoca sempre di più e appare la scritta `if stressed press "?@#!"`. Premendo il fumetto la barra si azzera e la vista torna nitida.
+With Finnish mode on, a red stress bar appears at the top and fills in 30 seconds while you play. Nothing happens during the first two thirds; in the last third the view of the furniture gets blurrier and blurrier and the text `if stressed press "?@#!"` appears. Pressing the speech bubble resets the bar and the view comes back into focus.
 
-## Sviluppo
+## Development
 
-È una singola pagina statica, `index.html`, senza dipendenze né build. Per provarla in locale basta aprirla nel browser.
-I font (Bricolage Grotesque e Inter, licenza OFL) sono inclusi nella cartella `fonts/`: il gioco funziona anche offline.
+It is a single static page, `index.html`, with no dependencies and no build step. To try it locally just open it in a browser.
+The fonts (Bricolage Grotesque and Inter, OFL license) are included in the `fonts/` folder: the game also works offline.
