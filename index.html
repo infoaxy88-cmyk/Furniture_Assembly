@@ -331,7 +331,7 @@ function drawPart(k,pr,x,y,z,holes){
 var LEG=[[22,22],[128,22],[22,78],[128,78]];
 var LEG4=[[20,20],[180,20],[20,80],[180,80]];
 var LEVELS=[
-{id:1,name:'Stool Pino',short:'Stool',art:'ART. 101',par:80,ox:218,oy:200,H:134,
+{id:1,name:'Stöol',short:'Stöol',art:'ART. 101',par:80,ox:218,oy:200,H:134,
  parts:{B:PB('Long leg',20,20,120,'wood',[{face:'x',u:10,v:16}]),E:PB('Short leg',20,20,84,'wood',[{face:'x',u:10,v:16}]),C:PS('Screw',14),F:PS('Long screw',26)},
  box:{B:4,E:1,C:4,F:2},
  steps:[
@@ -361,7 +361,7 @@ var LEVELS=[
  },
  post:function(S,pr){return S.flipped?box(pr,0,0,120,150,100,14,'wood',true):''}
 },
-{id:2,name:'Bookcase Pico',short:'Bookcase',art:'ART. 202',par:160,ox:172,oy:190,
+{id:2,name:'Bookcäse',short:'Bookcäse',art:'ART. 202',par:160,ox:172,oy:190,
  parts:{A:PB('Tall side',16,32,150,'wood'),G:PB('Low side',16,32,105,'wood'),
         B:PB('Wide shelf',168,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:156,v:6}]),
         E:PB('Narrow shelf',132,28,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:120,v:6}]),
@@ -400,7 +400,7 @@ var LEVELS=[
  },
  post:function(S,pr){return '<g class="walls" style="opacity:.4">'+box(pr,200,-8,0,12,18,170,'wall')+'</g>'}
 },
-{id:3,name:'Table Brio',short:'Table',art:'ART. 303',par:130,ox:197,oy:166,H:102,
+{id:3,name:'Tåble',short:'Tåble',art:'ART. 303',par:130,ox:197,oy:166,H:102,
  parts:{B:PB('Leg',20,20,90,'wood'),E:PB('Short leg',20,20,60,'wood'),
         D:PB('Long rail',140,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:118,v:10}]),
         G:PB('Short rail',100,8,20,'wood',[{face:'y',u:10,v:10},{face:'y',u:78,v:10}]),
@@ -438,7 +438,7 @@ var LEVELS=[
  },
  post:function(S,pr){return S.flipped?box(pr,0,0,90,200,100,12,'wood',true):''}
 },
-{id:4,name:'Nightstand Nox',short:'Nightstand',art:'ART. 404',par:210,ox:200,oy:215,sc:1.3,
+{id:4,name:'Nightständ',short:'Nightständ',art:'ART. 404',par:210,ox:200,oy:215,sc:1.3,
  parts:{A:PB('Tall side',14,44,110,'wood'),G:PB('Low side',14,44,70,'wood'),
         D:PB('Back panel',92,4,110,'hb'),
         B:PB('Shelf',92,40,12,'wood'),E:PB('Small shelf',70,40,12,'wood'),
@@ -483,7 +483,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:5,name:'Shelving Kube',short:'Cubes',art:'ART. 505',par:260,ox:184,oy:210,sc:1.4,
+{id:5,name:'Cubå',short:'Cubå',art:'ART. 505',par:260,ox:184,oy:210,sc:1.4,
  parts:{A:PB('Tall side',16,36,112,'wood'),G:PB('Short side',16,36,80,'wood'),
         B:PB('Shelf',98,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:86,v:6}]),
         E:PB('Short shelf',70,32,12,'wood',[{face:'y',u:12,v:6},{face:'y',u:58,v:6}]),
@@ -525,7 +525,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:6,name:'Desk Skrif',short:'Desk',art:'ART. 606',par:200,ox:188,oy:175,sc:1.5,
+{id:6,name:'Deskö',short:'Deskö',art:'ART. 606',par:200,ox:188,oy:175,sc:1.5,
  parts:{A:PB('Side panel',12,60,68,'wood'),G:PB('Short panel',12,60,40,'wood'),
         D:PB('Back panel',116,4,44,'hb'),
         P:PB('Top',140,60,12,'wood',[{face:'z',u:6,v:12},{face:'z',u:6,v:48},{face:'z',u:134,v:12},{face:'z',u:134,v:48}]),
@@ -567,7 +567,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:7,name:'Bed Sömn',short:'Bed',art:'ART. 707',par:240,ox:195,oy:145,sc:1.3,
+{id:7,name:'Beddå',short:'Beddå',art:'ART. 707',par:240,ox:195,oy:145,sc:1.3,
  parts:{H:PB('Headboard',10,100,70,'wood'),T:PB('Footboard',10,100,40,'wood'),
         R:PB('Side rail',160,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:134,v:14}]),
         Q:PB('Short side rail',120,8,20,'wood',[{face:'y',u:16,v:14},{face:'y',u:94,v:14}]),
@@ -608,7 +608,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:8,name:'Dresser Låda',short:'Dresser',art:'ART. 808',par:330,ox:195,oy:230,sc:1.35,
+{id:8,name:'Drösser',short:'Drösser',art:'ART. 808',par:330,ox:195,oy:230,sc:1.35,
  parts:{A:PB('Tall side',12,44,130,'wood'),G:PB('Short side',12,44,90,'wood'),
         D:PB('Back panel',96,4,130,'hb'),
         B:PB('Shelf',96,40,10,'wood'),E:PB('Short shelf',70,40,10,'wood'),
@@ -661,7 +661,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:9,name:'Bunk bed Kojan',short:'Bunk',art:'ART. 909',par:330,ox:205,oy:212,sc:1.05,
+{id:9,name:'Bunkö',short:'Bunkö',art:'ART. 909',par:330,ox:205,oy:212,sc:1.05,
  parts:{B:PB('Post',14,14,182,'wood'),A:PB('Short post',14,14,120,'wood'),
         R:PB('Rail',122,8,16,'wood',[{face:'y',u:24,v:8},{face:'y',u:98,v:8}]),
         Q:PB('Short rail',90,8,16,'wood',[{face:'y',u:14,v:8},{face:'y',u:76,v:8}]),
@@ -717,7 +717,7 @@ var LEVELS=[
  },
  post:function(S,pr){return ''}
 },
-{id:10,name:'Wardrobe Stor',short:'Wardrobe',art:'ART. 1010',par:420,ox:190,oy:239,sc:1.25,
+{id:10,name:'Wårdröbe',short:'Wårdröbe',art:'ART. 1010',par:420,ox:190,oy:239,sc:1.25,
  parts:{A:PB('Tall side',14,44,160,'wood'),G:PB('Short side',14,44,110,'wood'),
         D:PB('Back panel',112,4,160,'hb'),
         B:PB('Base',112,40,12,'wood'),

@@ -16,16 +16,16 @@ A browser game where you assemble flat-pack furniture by following the manual, i
 
 One level unlocks at a time: the next one opens when you complete the current one. Progress and records are saved in the browser.
 
-1. Stool Pino
-2. Bookcase Pico
-3. Table Brio
-4. Nightstand Nox
-5. Shelving Kube
-6. Desk Skrif
-7. Bed Sömn
-8. Dresser Låda
-9. Bunk bed Kojan
-10. Wardrobe Stor
+1. Stöol
+2. Bookcäse
+3. Tåble
+4. Nightständ
+5. Cubå
+6. Deskö
+7. Beddå
+8. Drösser
+9. Bunkö
+10. Wårdröbe
 
 In levels 6 and 8 the drawers are hollow and have to be assembled: at the drawer step a sub-assembly window opens (bottom, back, two sides, front, Phillips screws) that you complete before moving on.
 
