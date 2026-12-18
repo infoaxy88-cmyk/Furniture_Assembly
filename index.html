@@ -814,6 +814,9 @@ function addBackPanel(L){
       if(q.step>kD)q.step+=3;else if(q.step===kD&&q.part==='D'){q.step=kD+1;bk=q}
       if(p.kind==='box'){Wx=Math.max(Wx,q.g.x+p.w);Hz=Math.max(Hz,q.g.z+p.h);Dd=Math.max(Dd,q.g.y+p.d)}
     });
+    /* the back panel goes behind the sides and overlaps their rear edges */
+    var t0=bk.g.x;if(!L._bw){L._bw=1;D.w+=2*t0}
+    bk.g.x=0;bk.g.y=-4;var cb=pr(D.w/2,-2,bk.g.z+D.h/2);bk.cx=cb[0];bk.cy=cb[1];
     var sc=pr.sc||1,b=mkpr(0,0,sc),xs=[],ys=[];
     [-14,Wx+14].forEach(function(x){[-14,Hz+14].forEach(function(y){[0,Dd].forEach(function(z){var c=b(x,y,z);xs.push(c[0]);ys.push(c[1])})})});
     var ox=240-(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,oy=190-(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2;
