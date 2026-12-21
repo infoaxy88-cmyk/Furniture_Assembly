@@ -54,3 +54,9 @@ With Finnish mode on, a red stress bar appears at the top and fills in 30 second
 
 It is a single static page, `index.html`, with no dependencies and no build step. To try it locally just open it in a browser.
 The fonts (Bricolage Grotesque and Inter, OFL license) are included in the `fonts/` folder: the game also works offline.
+
+## Completion flags and Italian mode
+
+When you finish a level with Finnish mode on, a small Finnish flag appears next to its stars in the level list. Finishing every level in Finnish mode unlocks Italian mode (Italian flag at the top). It works like Finnish mode (stress bar, blur, speech-bubble button), but the music is a synthesized tarantella and the bubble plays "Mamma mia!".
+
+The bubble plays `audio/mammamia.mp3` if that file exists. Otherwise it falls back to the browser's Italian speech voice. Drop your own clip at that path (and add it to `FILES` in `sw.js` for offline use); mind the copyright of any sampled audio.

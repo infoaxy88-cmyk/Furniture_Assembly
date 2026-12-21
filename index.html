@@ -65,12 +65,13 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 .lv{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer}
 .lv .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 .78rem var(--display)}
 .lv .st{color:var(--warn);letter-spacing:1px;font-size:.8rem}
+.lv .mf{flex:none;display:block}
 .lv[aria-current="true"]{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 .lv:disabled{opacity:.5;cursor:not-allowed}
 .lv .lk{flex:none;color:var(--ink-2)}
 .stats{display:flex;gap:22px;align-items:center}
 .iconbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.iconbtn[aria-pressed=true]#finbtn{box-shadow:0 0 0 3px var(--accent)}
+.iconbtn[aria-pressed=true]#itabtn,.iconbtn[aria-pressed=true]#finbtn{box-shadow:0 0 0 3px var(--accent)}
 .stress{display:flex;align-items:center;gap:10px}
 .stress .slbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
 .strack{position:relative;flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
@@ -197,6 +198,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
     <nav class="levels" id="levels" aria-label="Levels"></nav>
     <div class="stats">
       <button class="iconbtn" id="finbtn" type="button" aria-pressed="false" aria-label="Finnish mode" hidden><svg width="26" height="17" viewBox="0 0 26 17" aria-hidden="true"><rect x=".5" y=".5" width="25" height="16" fill="#fff" stroke="currentColor" stroke-width="1"/><rect x="7" y=".5" width="5" height="16" fill="#003580"/><rect x=".5" y="6" width="25" height="5" fill="#003580"/></svg></button>
+      <button class="iconbtn" id="itabtn" type="button" aria-pressed="false" aria-label="Italian mode" hidden><svg width="26" height="17" viewBox="0 0 26 17" aria-hidden="true"><rect x=".5" y=".5" width="25" height="16" fill="#fff" stroke="currentColor" stroke-width="1"/><rect x=".5" y=".5" width="8.4" height="16" fill="#009246"/><rect x="17.1" y=".5" width="8.4" height="16" fill="#ce2b37"/></svg></button>
       <button class="iconbtn bub" id="perkele" type="button" aria-label="Perkele!" hidden><svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="M5 3h36a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H21l-8 7v-7H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="var(--paper)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="23" y="19" text-anchor="middle" class="bt">?@#!</text></svg></button>
       <button class="iconbtn" id="mute" type="button" aria-pressed="true" aria-label="Music on: tap to mute"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="o" d="M7 15V4l9-2v11" fill="none"/><ellipse class="n" cx="5" cy="15" rx="3" ry="2.2"/><ellipse class="n" cx="14" cy="13" rx="3" ry="2.2"/><path class="x" d="M2 18L18 2" stroke-width="2"/></svg></button>
       <button class="iconbtn txt" id="install" type="button" hidden>Install</button>
@@ -1076,7 +1078,7 @@ function renderLevels(){
   if(typeof Music!=='undefined'&&Music&&Music.refresh)setTimeout(Music.refresh,0);
   $('#levels').innerHTML=LEVELS.map(function(l,i){
     var b=best[l.id],open=unlocked(i);
-    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Complete the previous level to unlock it"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>':''):LOCK)+'</button>';
+    return '<button class="lv" data-i="'+i+'" aria-current="'+(i===idx)+'"'+(open?'':' disabled title="Complete the previous level to unlock it"')+'><span class="n">'+l.id+'</span>'+l.short+(open?(b?'<span class="st">'+'★'.repeat(b.stars)+'</span>'+(b.fin?'<svg class="mf" width="17" height="11" viewBox="0 0 26 17" aria-label="Completed in Finnish mode" role="img"><rect x=".5" y=".5" width="25" height="16" fill="#fff" stroke="#888" stroke-width="1.5"/><rect x="7" y=".5" width="5" height="16" fill="#003580"/><rect x=".5" y="6" width="25" height="5" fill="#003580"/></svg>':'')+(b.ita?'<svg class="mf" width="17" height="11" viewBox="0 0 26 17" aria-label="Completed in Italian mode" role="img"><rect x=".5" y=".5" width="25" height="16" fill="#fff" stroke="#888" stroke-width="1.5"/><rect x=".5" y=".5" width="8.4" height="16" fill="#009246"/><rect x="17.1" y=".5" width="8.4" height="16" fill="#ce2b37"/></svg>':''):''):LOCK)+'</button>';
   }).join('');
 }
 function setScore(){scoreEl.textContent=S.score}
@@ -1205,13 +1207,18 @@ function finish(){
   Object.keys(S.inv).forEach(function(k){left+=S.inv[k];for(var j=0;j<S.inv[k];j++)leftList.push(lab(k))});
   var st=S.errors===0?3:S.errors<=2?2:1;
   var prev=best[cur.id],newRec=!prev||total>prev.score;
+  var wasIta=LEVELS.every(function(l){return best[l.id]&&best[l.id].fin});
   if(!prev){best[cur.id]={score:total,stars:st}}
   else{if(total>prev.score)prev.score=total;if(st>prev.stars)prev.stars=st}
+  var md=Music.mode();
+  if(md==='fin')best[cur.id].fin=true;
+  if(md==='ita')best[cur.id].ita=true;
+  var newIta=!wasIta&&LEVELS.every(function(l){return best[l.id]&&best[l.id].fin});
   saveBest();renderLevels();S.score=total;
   render();
   var hasNext=idx<LEVELS.length-1;
   var firstFin=(idx===LEVELS.length-1&&!prev);
-  var msg=(firstFin?'You unlocked Finnish mode: tap the flag at the top. ':'')+(left>0?'You have '+left+' pieces left over ('+leftList.join(', ')+'). They were spares, the furniture stands fine.':'You used every piece in the box.');
+  var msg=(firstFin?'You unlocked Finnish mode: tap the flag at the top. ':'')+(newIta?'You finished every level in Finnish mode: Italian mode unlocked, tap the Italian flag at the top. ':'')+(left>0?'You have '+left+' pieces left over ('+leftList.join(', ')+'). They were spares, the furniture stands fine.':'You used every piece in the box.');
   setTimeout(function(){
     var r=$('#result');
     r.innerHTML='<div class="card" role="dialog" aria-labelledby="rest"><div class="bigstars" aria-label="'+st+' stars out of 3">'+'★'.repeat(st)+'<span style="opacity:.3">'+'★'.repeat(3-st)+'</span></div>'+
@@ -1400,6 +1407,7 @@ var Music=(function(){
   function tick(){
     if(!ac||ac.state!=='running')return;
     if(mode==='fin'){finTick();return}
+    if(mode==='ita'){itaTick();return}
     while(stepTime(s)<ac.currentTime+.4){play(s,Math.max(stepTime(s),ac.currentTime));s++}
   }
 
@@ -1466,6 +1474,110 @@ var Music=(function(){
   }
   function finReset(){finI=0;finT0=ac.currentTime+.2}
 
+
+  /* ---- Italian mode: tarantella (original 6/8 tune in the traditional style), synthesized ---- */
+  var ita=false,itaI=0,itaT0=0,itaEv=null,IU=60/112/3;
+  try{ita=localStorage.getItem('montaggio-ita')==='on'}catch(e){}
+  function buildIta(){
+    var Am={r:45,c:[57,60,64]},E={r:40,c:[56,59,64]},Dm={r:38,c:[57,62,65]},A={r:45,c:[57,61,64]},D={r:38,c:[57,62,66]};
+    var PA=[
+      [[69,1],[72,1],[76,1],[81,1],[76,1],[72,1]],
+      [[71,1],[74,1],[76,1],[74,1],[71,1],[68,1]],
+      [[69,1],[72,1],[76,1],[81,1],[76,1],[72,1]],
+      [[76,1],[74,1],[72,1],[71,1],[68,1],[71,1]],
+      [[74,1],[77,1],[81,1],[77,1],[74,1],[77,1]],
+      [[72,1],[76,1],[81,1],[76,1],[72,1],[76,1]],
+      [[71,1],[74,1],[76,1],[80,1],[76,1],[74,1]],
+      [[76,1],[72,1],[69,1],[69,3]]];
+    var CA=[Am,E,Am,E,Dm,Am,E,Am];
+    var PB=[
+      [[73,1],[76,1],[81,1],[85,1],[81,1],[76,1]],
+      [[71,1],[76,1],[80,1],[83,1],[80,1],[76,1]],
+      [[73,1],[76,1],[81,1],[85,1],[81,1],[76,1]],
+      [[83,1],[81,1],[80,1],[78,1],[76,1],[80,1]],
+      [[74,1],[78,1],[81,1],[78,1],[74,1],[78,1]],
+      [[73,1],[76,1],[81,1],[76,1],[73,1],[76,1]],
+      [[71,1],[74,1],[76,1],[80,1],[76,1],[74,1]],
+      [[81,1],[76,1],[73,1],[69,3]]];
+    var CB=[A,E,A,E,D,A,E,A];
+    var ev=[],bar=0;
+    [[PA,CA,0],[PA,CA,1],[PB,CB,0],[PB,CB,1]].forEach(function(sec){
+      for(var b=0;b<8;b++){
+        var u0=bar*6,u=0,ch=sec[1][b];
+        sec[0][b].forEach(function(nt){
+          ev.push({u:u0+u,k:'m',n:nt[0]+(sec[2]?12:0),d:nt[1],v:sec[2]?.7:.95});
+          u+=nt[1];
+        });
+        ev.push({u:u0,k:'b',n:ch.r,d:2.4});
+        ev.push({u:u0+3,k:'b',n:ch.r+7,d:2.4});
+        [1,2,4,5].forEach(function(o){ev.push({u:u0+o,k:'c',n:ch.c,d:.7})});
+        for(var q=0;q<6;q++)ev.push({u:u0+q,k:'p',v:(q%3===0)?.9:.5});
+        bar++;
+      }
+    });
+    ev.sort(function(a,b){return a.u-b.u});
+    return ev;
+  }
+  function mando(t,n,dur,vel){
+    var reps=Math.max(1,Math.round(dur/.09)),i;
+    if(reps>4)reps=Math.min(reps,12);
+    for(i=0;i<reps;i++){
+      var tt=t+i*(dur/reps),g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),lp=ac.createBiquadFilter();
+      o.type='triangle';o2.type='square';o.frequency.value=f(n);o2.frequency.value=f(n)*2.005;
+      lp.type='lowpass';lp.frequency.value=3400;lp.Q.value=1.2;
+      var v=vel*(i?.55:1)*.09;
+      g.gain.setValueAtTime(.0001,tt);g.gain.linearRampToValueAtTime(v,tt+.006);g.gain.exponentialRampToValueAtTime(.0001,tt+.22);
+      var g2=ac.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(lp);
+      o.connect(lp);lp.connect(g);out(g,.18);
+      o.start(tt);o2.start(tt);o.stop(tt+.26);o2.stop(tt+.26);
+    }
+  }
+  function tamb(t,v){
+    brush(t,v,7600,.05);
+    var s=ac.createBufferSource();s.buffer=nb;
+    var hp=ac.createBiquadFilter(),g=ac.createGain();
+    hp.type='highpass';hp.frequency.value=7000;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.06*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    s.connect(hp);hp.connect(g);out(g,.05);s.start(t);s.stop(t+.12);
+  }
+  function itaTick(){
+    if(!itaEv)itaEv=buildIta();
+    var total=192*IU;
+    for(;;){
+      var e=itaEv[itaI],t=itaT0+e.u*IU;
+      if(t>=ac.currentTime+.4)break;
+      t=Math.max(t,ac.currentTime);
+      if(e.k==='m')mando(t,e.n,e.d*IU,e.v);
+      else if(e.k==='b')bass(t,e.n,e.d*IU);
+      else if(e.k==='c')stab(t,e.n,e.d*IU);
+      else tamb(t,e.v);
+      itaI++;if(itaI>=itaEv.length){itaI=0;itaT0+=total}
+    }
+  }
+  function itaReset(){itaI=0;itaT0=ac.currentTime+.2}
+
+  /* ---- "Mamma mia!": audio/mammamia.mp3 if present, otherwise the browser's Italian voice ---- */
+  var mmAudio=null,mmOk=true;
+  function mammaFallback(){
+    try{
+      var u=new SpeechSynthesisUtterance('Mamma mia!');
+      u.lang='it-IT';u.rate=.95;u.pitch=1.5;
+      speechSynthesis.cancel();speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function mamma(){
+    if(!mmOk){mammaFallback();return}
+    try{
+      if(!mmAudio){mmAudio=new Audio('audio/mammamia.mp3');mmAudio.preload='auto';mmAudio.addEventListener('error',function(){mmOk=false})}
+      mmAudio.currentTime=0;
+      var pr=mmAudio.play();
+      if(pr&&pr.catch)pr.catch(function(){mmOk=false;mammaFallback()});
+      return;
+    }catch(e){}
+    mammaFallback();
+  }
+  function bubble(){if(mode==='ita')mamma();else perkele()}
+
   /* ---- "Perkele!": formant-synthesized fallback voice ---- */
   function perkeleSynth(cx,dest,t){
     var src=cx.createOscillator(),vg=cx.createGain(),sum=cx.createGain();
@@ -1522,19 +1634,25 @@ var Music=(function(){
     }catch(e){}
   }
   function refresh(){
-    var un=false;try{un=!!best[LEVELS[LEVELS.length-1].id]}catch(e){}
-    var fb=document.getElementById('finbtn'),bb=document.getElementById('perkele');
-    if(!un&&fin){fin=false}
-    mode=(un&&fin)?'fin':'jazz';
-    if(fb){fb.hidden=!un;fb.setAttribute('aria-pressed',(un&&fin)?'true':'false');
-      fb.setAttribute('aria-label',(un&&fin)?'Finnish mode on: tap to go back to smooth jazz':'Finnish mode: tap to turn it on')}
-    if(bb)bb.hidden=!(un&&fin);
+    var un=false,ui=false;
+    try{un=!!best[LEVELS[LEVELS.length-1].id];ui=LEVELS.every(function(l){return best[l.id]&&best[l.id].fin})}catch(e){}
+    var fb=document.getElementById('finbtn'),ib=document.getElementById('itabtn'),bb=document.getElementById('perkele');
+    if(!un)fin=false;
+    if(!ui)ita=false;
+    if(fin&&ita)ita=false;
+    mode=fin?'fin':ita?'ita':'jazz';
+    if(fb){fb.hidden=!un;fb.setAttribute('aria-pressed',fin?'true':'false');
+      fb.setAttribute('aria-label',fin?'Finnish mode on: tap to go back to smooth jazz':'Finnish mode: tap to turn it on')}
+    if(ib){ib.hidden=!ui;ib.setAttribute('aria-pressed',ita?'true':'false');
+      ib.setAttribute('aria-label',ita?'Italian mode on: tap to go back to smooth jazz':'Italian mode: tap to turn it on')}
+    if(bb){bb.hidden=mode==='jazz';bb.setAttribute('aria-label',mode==='ita'?'Mamma mia!':'Perkele!')}
   }
-  function setFin(){
-    fin=!fin;
-    try{localStorage.setItem('montaggio-fin',fin?'on':'off')}catch(e){}
+  function setMode(which){
+    if(which==='fin'){fin=!fin;if(fin)ita=false}
+    else{ita=!ita;if(ita)fin=false}
+    try{localStorage.setItem('montaggio-fin',fin?'on':'off');localStorage.setItem('montaggio-ita',ita?'on':'off')}catch(e){}
     var was=mode;refresh();
-    if(ac&&running&&was!==mode){s=0;start=ac.currentTime+.15;finReset()}
+    if(ac&&running&&was!==mode){s=0;start=ac.currentTime+.15;finReset();itaReset()}
     if(wantOn&&!running)go();
   }
   function init(){
@@ -1552,7 +1670,7 @@ var Music=(function(){
     try{
       if(!ac&&!init())return;
       ac.resume();
-      if(!running){running=true;s=0;start=ac.currentTime+.15;finReset();tm=setInterval(tick,120)}
+      if(!running){running=true;s=0;start=ac.currentTime+.15;finReset();itaReset();tm=setInterval(tick,120)}
       master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.6);
     }catch(e){}
   }
@@ -1582,9 +1700,10 @@ var Music=(function(){
   }
   btn();arm();refresh();
   document.getElementById('mute').addEventListener('click',function(e){e.stopPropagation();toggle()});
-  document.getElementById('finbtn').addEventListener('click',function(e){e.stopPropagation();setFin()});
-  document.getElementById('perkele').addEventListener('click',function(e){e.stopPropagation();perkele()});
-  return {toggle:toggle,refresh:refresh,perkele:perkele,perkeleSynth:perkeleSynth,isFin:function(){return mode==='fin'}};
+  document.getElementById('finbtn').addEventListener('click',function(e){e.stopPropagation();setMode('fin')});
+  document.getElementById('itabtn').addEventListener('click',function(e){e.stopPropagation();setMode('ita')});
+  document.getElementById('perkele').addEventListener('click',function(e){e.stopPropagation();bubble()});
+  return {toggle:toggle,refresh:refresh,perkele:perkele,mamma:mamma,perkeleSynth:perkeleSynth,mode:function(){return mode},isFin:function(){return mode!=='jazz'}};
 })();
 
 
@@ -1613,6 +1732,7 @@ var Stress=(function(){
   },100);
   document.getElementById('perkele').addEventListener('click',reset);
   document.getElementById('finbtn').addEventListener('click',function(){setTimeout(reset,0)});
+  document.getElementById('itabtn').addEventListener('click',function(){setTimeout(reset,0)});
   return {reset:reset};
 })();
 
