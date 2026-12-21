@@ -115,6 +115,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.5vw,2.2re
 
 .stage-wrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:4px;overflow:hidden;
   background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:20px 20px}
+.ita-mode .stage-wrap{background-color:#fff;background-image:linear-gradient(90deg,rgba(206,43,55,.55) 50%,transparent 50%),linear-gradient(rgba(206,43,55,.55) 50%,transparent 50%);background-size:44px 44px}
 #stage,#stage2{display:block;width:100%;height:auto;max-height:72vh}
 .o{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ico .o{stroke-width:2.2px;vector-effect:non-scaling-stroke}
@@ -1646,6 +1647,7 @@ var Music=(function(){
       fb.setAttribute('aria-label',fin?'Finnish mode on: tap to go back to smooth jazz':'Finnish mode: tap to turn it on')}
     if(ib){ib.hidden=!ui;ib.setAttribute('aria-pressed',ita?'true':'false');
       ib.setAttribute('aria-label',ita?'Italian mode on: tap to go back to smooth jazz':'Italian mode: tap to turn it on')}
+    document.documentElement.classList.toggle('ita-mode',mode==='ita');
     if(bb){bb.hidden=mode==='jazz';bb.setAttribute('aria-label',(mode==='ita'&&ITA_USES_MAMMA)?'Mamma mia!':'Perkele!')}
   }
   function setMode(which){
