@@ -1577,7 +1577,7 @@ var Music=(function(){
     }catch(e){}
     mammaFallback();
   }
-  var ITA_USES_MAMMA=false; /* temporary: Italian mode still plays Perkele; set to true once audio/mammamia.mp3 is added */
+  var ITA_USES_MAMMA=true; /* Italian mode: audio/mammamia.mp3 if present, otherwise the browser's Italian voice */
   function bubble(){if(mode==='ita'&&ITA_USES_MAMMA)mamma();else perkele()}
 
   /* ---- "Perkele!": formant-synthesized fallback voice ---- */
