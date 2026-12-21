@@ -59,4 +59,4 @@ The fonts (Bricolage Grotesque and Inter, OFL license) are included in the `font
 
 When you finish a level with Finnish mode on, a small Finnish flag appears next to its stars in the level list. Finishing every level in Finnish mode unlocks Italian mode (Italian flag at the top). It works like Finnish mode (stress bar, blur, speech-bubble button), but the music is a synthesized tarantella and the bubble plays "Mamma mia!".
 
-The bubble plays `audio/mammamia.mp3` if that file exists. Otherwise it falls back to the browser's Italian speech voice. Drop your own clip at that path (and add it to `FILES` in `sw.js` for offline use); mind the copyright of any sampled audio.
+For now the bubble still plays Perkele in Italian mode. Set `ITA_USES_MAMMA=true` in `index.html` to play `audio/mammamia.mp3` (falling back to the browser Italian voice if missing). Drop your own clip at that path (and add it to `FILES` in `sw.js` for offline use); mind the copyright of any sampled audio.

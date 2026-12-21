@@ -1576,7 +1576,8 @@ var Music=(function(){
     }catch(e){}
     mammaFallback();
   }
-  function bubble(){if(mode==='ita')mamma();else perkele()}
+  var ITA_USES_MAMMA=false; /* temporary: Italian mode still plays Perkele; set to true once audio/mammamia.mp3 is added */
+  function bubble(){if(mode==='ita'&&ITA_USES_MAMMA)mamma();else perkele()}
 
   /* ---- "Perkele!": formant-synthesized fallback voice ---- */
   function perkeleSynth(cx,dest,t){
@@ -1645,7 +1646,7 @@ var Music=(function(){
       fb.setAttribute('aria-label',fin?'Finnish mode on: tap to go back to smooth jazz':'Finnish mode: tap to turn it on')}
     if(ib){ib.hidden=!ui;ib.setAttribute('aria-pressed',ita?'true':'false');
       ib.setAttribute('aria-label',ita?'Italian mode on: tap to go back to smooth jazz':'Italian mode: tap to turn it on')}
-    if(bb){bb.hidden=mode==='jazz';bb.setAttribute('aria-label',mode==='ita'?'Mamma mia!':'Perkele!')}
+    if(bb){bb.hidden=mode==='jazz';bb.setAttribute('aria-label',(mode==='ita'&&ITA_USES_MAMMA)?'Mamma mia!':'Perkele!')}
   }
   function setMode(which){
     if(which==='fin'){fin=!fin;if(fin)ita=false}
